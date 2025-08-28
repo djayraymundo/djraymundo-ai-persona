@@ -32,7 +32,6 @@ const Hero = () => {
 
             <div className="space-y-2 text-lg">
               <p>+63 123 4567</p>
-              <p>djay.raymundo@gmail.com</p>
             </div>
           </div>
 
