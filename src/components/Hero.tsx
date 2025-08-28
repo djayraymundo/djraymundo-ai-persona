@@ -14,19 +14,19 @@ const Hero = () => {
                 DJ
               </h1>
               <h2 className="font-display text-3xl md:text-5xl lg:text-6xl font-black tracking-tight -mt-4">
-                Raymundo
+                BRAND
               </h2>
               <h3 className="font-display text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight">
-                AI Automations Specialist
+                PORTFOLIO
               </h3>
             </div>
             
             <div className="space-y-4">
               <p className="text-xl md:text-2xl font-bold">
-            
+                CREATIVE
               </p>
               <p className="text-xl md:text-2xl font-bold">
-              
+                STUDIO
               </p>
             </div>
 
