@@ -36,7 +36,7 @@ const Navigation = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="font-display font-bold text-2xl text-foreground">
+          <div className="font-display font-bold text-2xl text-muted-foreground">
             DJ RAYMUNDO
           </div>
 
@@ -46,7 +46,7 @@ const Navigation = () => {
               <button
                 key={item.label}
                 onClick={() => handleMenuClick(item.href)}
-                className="text-foreground/80 hover:text-primary transition-colors duration-200 font-medium"
+                className="text-muted-foreground hover:text-accent transition-colors duration-200 font-medium"
               >
                 {item.label}
               </button>
@@ -80,7 +80,7 @@ const Navigation = () => {
                 <button
                   key={item.label}
                   onClick={() => handleMenuClick(item.href)}
-                  className="text-left text-foreground/80 hover:text-primary transition-colors duration-200 font-medium py-2"
+                  className="text-left text-muted-foreground hover:text-accent transition-colors duration-200 font-medium py-2"
                 >
                   {item.label}
                 </button>

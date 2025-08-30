@@ -51,7 +51,7 @@ const Hero = () => {
                 </Button>
               </div>
               
-              <p className="text-lg md:text-xl italic text-primary-foreground/80 mt-8">
+              <p className="text-lg md:text-xl italic text-accent font-medium mt-8">
                 "Turning clicks into flows, and flows into freedom."
               </p>
             </div>
@@ -59,17 +59,12 @@ const Hero = () => {
 
           {/* Right Side - Profile Image */}
           <div className="relative">
-            <div className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 border border-border/20">
-              <div className="relative overflow-hidden rounded-xl">
-                <img 
-                  src="/lovable-uploads/ac29adb3-64c4-47ea-9690-dc3f67ba722f.png" 
-                  alt="DJ Raymundo - AI Automations Specialist" 
-                  className="w-full h-auto object-cover object-top max-h-96"
-                  style={{
-                    clipPath: 'inset(0 0 40% 0)'
-                  }}
-                />
-              </div>
+            <div className="flex items-center justify-center">
+              <img 
+                src="/lovable-uploads/e7e55049-c6c0-48ac-83e0-8e7de6d7b3b2.png"
+                alt="DJ Raymundo - AI Automations Specialist" 
+                className="w-full h-auto max-w-md object-cover rounded-none"
+              />
             </div>
           </div>
         </div>
