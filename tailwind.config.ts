@@ -74,8 +74,9 @@ export default {
 				'card': 'var(--shadow-card)'
 			},
 			fontFamily: {
-				'display': ['Inter', 'system-ui', 'sans-serif'],
-				'mono': ['JetBrains Mono', 'Consolas', 'monospace']
+				'display': ['Montserrat', 'system-ui', 'sans-serif'],
+				'mono': ['Montserrat', 'JetBrains Mono', 'Consolas', 'monospace'],
+				'sans': ['Montserrat', 'system-ui', 'sans-serif']
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
