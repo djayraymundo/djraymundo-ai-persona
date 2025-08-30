@@ -4,7 +4,7 @@ import heroImage from "@/assets/hero-workspace.jpg";
 
 const Hero = () => {
   return (
-    <section id="hero" className="min-h-screen bg-black text-foreground relative overflow-hidden">
+    <section id="hero" className="min-h-screen bg-gradient-to-br from-background via-background to-primary/10 text-foreground relative overflow-hidden">
       <div className="container mx-auto px-6 py-20 h-screen flex items-center">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
           {/* Left Side - Brand Identity */}
@@ -24,34 +24,34 @@ const Hero = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button 
-                  asChild
-                  size="lg"
-                  className="bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
+              <Button 
+                asChild
+                size="lg"
+                className="bg-gradient-to-r from-primary to-secondary text-primary-foreground hover:from-secondary hover:to-primary shadow-glow hover:shadow-lg transition-all duration-300"
+              >
+                <a 
+                  href="https://www.onlinejobs.ph/jobseekers/info/1467140" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2"
                 >
-                  <a 
-                    href="https://www.onlinejobs.ph/jobseekers/info/1467140" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2"
-                  >
-                    Hire Me
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                </Button>
-                
-                <Button 
-                  asChild
-                  size="lg"
-                  className="bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
-                >
-                  <a href="#portfolio" className="flex items-center gap-2">
-                    See my Work
-                  </a>
-                </Button>
+                  Hire Me
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </Button>
+              
+              <Button 
+                asChild
+                size="lg"
+                className="bg-gradient-to-r from-accent to-secondary text-accent-foreground hover:from-secondary hover:to-accent shadow-glow hover:shadow-lg transition-all duration-300"
+              >
+                <a href="#portfolio" className="flex items-center gap-2">
+                  See my Work
+                </a>
+              </Button>
               </div>
               
-              <p className="text-lg md:text-xl italic text-accent font-medium mt-8">
+              <p className="text-lg md:text-xl italic text-transparent bg-gradient-to-r from-accent to-secondary bg-clip-text font-bold mt-8">
                 "Turning clicks into flows, and flows into freedom."
               </p>
             </div>
@@ -61,9 +61,9 @@ const Hero = () => {
           <div className="relative">
             <div className="flex items-center justify-center">
               <img 
-                src="/lovable-uploads/e7e55049-c6c0-48ac-83e0-8e7de6d7b3b2.png"
+                src="/lovable-uploads/vibrant-profile.png"
                 alt="DJ Raymundo - AI Automations Specialist" 
-                className="w-full h-auto max-w-md object-cover rounded-none"
+                className="w-full h-auto max-w-md object-cover rounded-none filter drop-shadow-2xl"
               />
             </div>
           </div>
@@ -71,8 +71,9 @@ const Hero = () => {
       </div>
 
       {/* Floating geometric elements */}
-      <div className="absolute top-20 right-20 w-16 h-16 bg-primary-foreground/10 rounded-full" />
-      <div className="absolute bottom-40 left-20 w-24 h-24 bg-primary-foreground/10 rounded-lg rotate-45" />
+      <div className="absolute top-20 right-20 w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-full animate-pulse shadow-glow" />
+      <div className="absolute bottom-40 left-20 w-24 h-24 bg-gradient-to-br from-accent to-primary rounded-lg rotate-45 animate-pulse shadow-glow" />
+      <div className="absolute top-1/2 left-10 w-8 h-8 bg-gradient-to-br from-secondary to-accent rounded-full animate-bounce" />
     </section>
   );
 };

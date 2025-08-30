@@ -30,13 +30,13 @@ const Navigation = () => {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
       isScrolled 
-        ? 'bg-background/90 backdrop-blur-lg border-b border-border/50' 
+        ? 'bg-background/95 backdrop-blur-lg border-b border-primary/20 shadow-glow' 
         : 'bg-transparent'
     }`}>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="font-display font-bold text-2xl text-muted-foreground">
+          <div className="font-display font-bold text-2xl text-transparent bg-gradient-to-r from-primary to-secondary bg-clip-text">
             DJ RAYMUNDO
           </div>
 
@@ -53,7 +53,7 @@ const Navigation = () => {
             ))}
             <Button 
               onClick={() => handleMenuClick('#contact')}
-              className="btn-glow bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
+              className="btn-glow bg-gradient-to-r from-primary to-secondary text-primary-foreground hover:from-secondary hover:to-primary shadow-glow font-semibold"
             >
               Let's Talk
             </Button>
