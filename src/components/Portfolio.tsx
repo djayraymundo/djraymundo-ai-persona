@@ -3,11 +3,20 @@ import { Badge } from "@/components/ui/badge";
 import { ExternalLink } from "lucide-react";
 
 const Portfolio = () => {
+  const zapierImages = [
+    "/lovable-uploads/1d2268c2-53db-43c4-bce6-404e4067e9af.png",
+    "/lovable-uploads/e2855e89-7c36-4456-bd6d-5fae560bded7.png", 
+    "/lovable-uploads/0cf05bc5-445b-4da8-82cf-42cb1cce4d7d.png",
+    "/lovable-uploads/11d71295-51a5-4826-8ac9-348b6af698ad.png",
+    "/lovable-uploads/8e291c3d-b37b-4ccc-bb70-d4900f935609.png",
+    "/lovable-uploads/f1678835-ff86-4b8c-83ff-7094fad79af1.png"
+  ];
+
   const projects = [
     {
       title: "Zapier Projects",
       description: "Advanced automation workflows using Zapier to connect apps and streamline business processes.",
-      placeholder: "zapier-projects-placeholder"
+      images: zapierImages
     },
     {
       title: "Make.com Projects", 
@@ -52,10 +61,41 @@ const Portfolio = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  {/* Image placeholder - will be replaced with actual images */}
-                  <div className="w-full h-48 bg-muted/50 rounded-lg mb-4 flex items-center justify-center border-2 border-dashed border-border/30">
-                    <p className="text-muted-foreground text-sm">Image coming soon</p>
-                  </div>
+                  {/* Display images for Zapier projects or placeholder for others */}
+                  {project.images ? (
+                    <div className="w-full h-48 mb-4 overflow-hidden rounded-lg">
+                      <div className="flex gap-2 h-full">
+                        <div className="flex-1">
+                          <img 
+                            src={project.images[0]} 
+                            alt="Zapier automation workflow" 
+                            className="w-full h-full object-cover rounded-lg hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
+                        <div className="flex-1 grid grid-rows-2 gap-2">
+                          <img 
+                            src={project.images[1]} 
+                            alt="Zapier automation workflow" 
+                            className="w-full h-full object-cover rounded-lg hover:scale-105 transition-transform duration-300"
+                          />
+                          <div className="relative">
+                            <img 
+                              src={project.images[2]} 
+                              alt="Zapier automation workflow" 
+                              className="w-full h-full object-cover rounded-lg"
+                            />
+                            <div className="absolute inset-0 bg-black/50 rounded-lg flex items-center justify-center">
+                              <span className="text-white font-semibold">+{project.images.length - 3} more</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="w-full h-48 bg-muted/50 rounded-lg mb-4 flex items-center justify-center border-2 border-dashed border-border/30">
+                      <p className="text-muted-foreground text-sm">Image coming soon</p>
+                    </div>
+                  )}
                   
                   <p className="text-muted-foreground leading-relaxed">
                     {project.description}
