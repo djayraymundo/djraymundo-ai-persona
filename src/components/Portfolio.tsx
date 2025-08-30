@@ -19,6 +19,11 @@ const Portfolio = () => {
     "/lovable-uploads/105fa3dc-55d7-4947-a7a5-2b9757a9f471.png"
   ];
 
+  const ghlImages = [
+    "/lovable-uploads/25b50c4d-1af6-44a6-a7ee-f02c0d3ab2b9.png",
+    "/lovable-uploads/94ff5f08-e9f6-426f-9a36-05f29dea621e.png"
+  ];
+
   const projects = [
     {
       title: "Zapier Projects",
@@ -33,7 +38,7 @@ const Portfolio = () => {
     {
       title: "GHL Automation",
       description: "Go High Level automation systems for lead management, SMS campaigns, and sales funnels.",
-      placeholder: "ghl-automation-placeholder"
+      images: ghlImages
     },
     {
       title: "n8n Automation Projects",
@@ -71,32 +76,55 @@ const Portfolio = () => {
                   {/* Display images for automation projects or placeholder for others */}
                   {project.images ? (
                     <div className="w-full h-48 mb-4 overflow-hidden rounded-lg">
-                      <div className="flex gap-2 h-full">
-                        <div className="flex-1">
-                          <img 
-                            src={project.images[0]} 
-                            alt="Automation workflow" 
-                            className="w-full h-full object-cover rounded-lg hover:scale-105 transition-transform duration-300"
-                          />
-                        </div>
-                        <div className="flex-1 grid grid-rows-2 gap-2">
-                          <img 
-                            src={project.images[1]} 
-                            alt="Automation workflow" 
-                            className="w-full h-full object-cover rounded-lg hover:scale-105 transition-transform duration-300"
-                          />
-                          <div className="relative">
+                      {project.images.length === 2 ? (
+                        /* Layout for 2 images */
+                        <div className="flex gap-2 h-full">
+                          <div className="flex-1">
                             <img 
-                              src={project.images[2]} 
+                              src={project.images[0]} 
                               alt="Automation workflow" 
-                              className="w-full h-full object-cover rounded-lg"
+                              className="w-full h-full object-cover rounded-lg hover:scale-105 transition-transform duration-300"
                             />
-                            <div className="absolute inset-0 bg-black/50 rounded-lg flex items-center justify-center">
-                              <span className="text-white font-semibold">+{project.images.length - 3} more</span>
+                          </div>
+                          <div className="flex-1">
+                            <img 
+                              src={project.images[1]} 
+                              alt="Automation workflow" 
+                              className="w-full h-full object-cover rounded-lg hover:scale-105 transition-transform duration-300"
+                            />
+                          </div>
+                        </div>
+                      ) : (
+                        /* Layout for 3+ images */
+                        <div className="flex gap-2 h-full">
+                          <div className="flex-1">
+                            <img 
+                              src={project.images[0]} 
+                              alt="Automation workflow" 
+                              className="w-full h-full object-cover rounded-lg hover:scale-105 transition-transform duration-300"
+                            />
+                          </div>
+                          <div className="flex-1 grid grid-rows-2 gap-2">
+                            <img 
+                              src={project.images[1]} 
+                              alt="Automation workflow" 
+                              className="w-full h-full object-cover rounded-lg hover:scale-105 transition-transform duration-300"
+                            />
+                            <div className="relative">
+                              <img 
+                                src={project.images[2]} 
+                                alt="Automation workflow" 
+                                className="w-full h-full object-cover rounded-lg"
+                              />
+                              {project.images.length > 3 && (
+                                <div className="absolute inset-0 bg-black/50 rounded-lg flex items-center justify-center">
+                                  <span className="text-white font-semibold">+{project.images.length - 3} more</span>
+                                </div>
+                              )}
                             </div>
                           </div>
                         </div>
-                      </div>
+                      )}
                     </div>
                   ) : (
                     <div className="w-full h-48 bg-muted/50 rounded-lg mb-4 flex items-center justify-center border-2 border-dashed border-border/30">
