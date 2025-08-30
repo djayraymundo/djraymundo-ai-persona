@@ -59,11 +59,11 @@ const Hero = () => {
 
           {/* Right Side - Profile Image */}
           <div className="relative">
-            <div className="bg-background text-foreground rounded-lg p-8 aspect-square flex items-center justify-center">
+            <div className="flex items-center justify-center">
               <img 
-                src="/lovable-uploads/70d37b08-7f7a-4ea4-9a81-5385ed612be7.png" 
+                src="/lovable-uploads/ac29adb3-64c4-47ea-9690-dc3f67ba722f.png" 
                 alt="DJ Raymundo - AI Automations Specialist" 
-                className="w-full h-full object-cover rounded-lg grayscale"
+                className="w-full h-auto max-w-lg object-cover rounded-none"
               />
             </div>
           </div>
