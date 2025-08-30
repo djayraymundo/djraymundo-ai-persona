@@ -4,7 +4,7 @@ import heroImage from "@/assets/hero-workspace.jpg";
 
 const Hero = () => {
   return (
-    <section id="hero" className="min-h-screen bg-primary text-primary-foreground relative overflow-hidden">
+    <section id="hero" className="min-h-screen bg-background text-foreground relative overflow-hidden">
       <div className="container mx-auto px-6 py-20 h-screen flex items-center">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
           {/* Left Side - Brand Identity */}
