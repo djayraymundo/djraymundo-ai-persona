@@ -21,20 +21,7 @@ const About = () => {
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Profile Image */}
-            <div className="fade-in">
-              <Card className="bg-card/50 border-border/50 shadow-card overflow-hidden">
-                <CardContent className="p-0">
-                  <img 
-                    src={profileImage} 
-                    alt="DJ Raymundo - AI Automations Specialist" 
-                    className="w-full h-auto rounded-lg"
-                  />
-                </CardContent>
-              </Card>
-            </div>
-
+          <div className="max-w-4xl mx-auto">
             {/* About Content */}
             <div className="fade-in-up">
               <Card className="bg-card/50 border-border/50 shadow-card">
