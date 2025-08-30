@@ -12,6 +12,13 @@ const Portfolio = () => {
     "/lovable-uploads/f1678835-ff86-4b8c-83ff-7094fad79af1.png"
   ];
 
+  const makeImages = [
+    "/lovable-uploads/4f60e088-ba83-4930-bbd7-eebbd6a3de05.png",
+    "/lovable-uploads/1b862f34-dff2-425a-8e86-e6b35a4b7d19.png",
+    "/lovable-uploads/3c490aa9-7826-48ea-a4d5-3c9df1eafec4.png",
+    "/lovable-uploads/105fa3dc-55d7-4947-a7a5-2b9757a9f471.png"
+  ];
+
   const projects = [
     {
       title: "Zapier Projects",
@@ -21,7 +28,7 @@ const Portfolio = () => {
     {
       title: "Make.com Projects", 
       description: "Complex automation scenarios built with Make.com for sophisticated business integrations.",
-      placeholder: "make-projects-placeholder"
+      images: makeImages
     },
     {
       title: "GHL Automation",
@@ -61,27 +68,27 @@ const Portfolio = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  {/* Display images for Zapier projects or placeholder for others */}
+                  {/* Display images for automation projects or placeholder for others */}
                   {project.images ? (
                     <div className="w-full h-48 mb-4 overflow-hidden rounded-lg">
                       <div className="flex gap-2 h-full">
                         <div className="flex-1">
                           <img 
                             src={project.images[0]} 
-                            alt="Zapier automation workflow" 
+                            alt="Automation workflow" 
                             className="w-full h-full object-cover rounded-lg hover:scale-105 transition-transform duration-300"
                           />
                         </div>
                         <div className="flex-1 grid grid-rows-2 gap-2">
                           <img 
                             src={project.images[1]} 
-                            alt="Zapier automation workflow" 
+                            alt="Automation workflow" 
                             className="w-full h-full object-cover rounded-lg hover:scale-105 transition-transform duration-300"
                           />
                           <div className="relative">
                             <img 
                               src={project.images[2]} 
-                              alt="Zapier automation workflow" 
+                              alt="Automation workflow" 
                               className="w-full h-full object-cover rounded-lg"
                             />
                             <div className="absolute inset-0 bg-black/50 rounded-lg flex items-center justify-center">
