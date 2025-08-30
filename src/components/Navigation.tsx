@@ -16,7 +16,7 @@ const Navigation = () => {
   }, []);
 
   const menuItems = [
-    { label: "Home", href: "#home" },
+    { label: "Home", href: "#hero" },
     { label: "About", href: "#about" },
     { label: "Services", href: "#services" },
     { label: "Portfolio", href: "#portfolio" }

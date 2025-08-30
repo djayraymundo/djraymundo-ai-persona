@@ -31,8 +31,8 @@ All colors MUST be HSL.
     --muted: 0 0% 15%;
     --muted-foreground: 0 0% 65%;
 
-    /* Accent colors */
-    --accent: 0 0% 14%;
+    /* Teal accent for hover effects */
+    --accent: 174 50% 56%;  /* #57C0BC */
     --accent-foreground: 0 0% 98%;
 
     --destructive: 0 84% 60%;

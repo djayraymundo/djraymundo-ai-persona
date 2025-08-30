@@ -4,7 +4,7 @@ import heroImage from "@/assets/hero-workspace.jpg";
 
 const Hero = () => {
   return (
-    <section className="min-h-screen bg-primary text-primary-foreground relative overflow-hidden">
+    <section id="hero" className="min-h-screen bg-primary text-primary-foreground relative overflow-hidden">
       <div className="container mx-auto px-6 py-20 h-screen flex items-center">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
           {/* Left Side - Brand Identity */}
@@ -27,7 +27,7 @@ const Hero = () => {
                 <Button 
                   asChild
                   size="lg"
-                  className="bg-primary text-primary-foreground hover:bg-primary/90"
+                  className="bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
                 >
                   <a 
                     href="https://www.onlinejobs.ph/jobseekers/info/1467140" 
@@ -42,9 +42,8 @@ const Hero = () => {
                 
                 <Button 
                   asChild
-                  variant="outline"
                   size="lg"
-                  className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-background"
+                  className="bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
                 >
                   <a href="#portfolio" className="flex items-center gap-2">
                     See my Work
