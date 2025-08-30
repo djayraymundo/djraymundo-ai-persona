@@ -5,52 +5,24 @@ import { ExternalLink } from "lucide-react";
 const Portfolio = () => {
   const projects = [
     {
-      title: "Accounting Transactions with CSV Export",
-      description: "Automated accounting workflow that processes transactions and exports data to CSV files for seamless financial reporting.",
-      tags: ["Automation", "CSV Export", "Financial Data"],
-      category: "Data Processing"
+      title: "Zapier Projects",
+      description: "Advanced automation workflows using Zapier to connect apps and streamline business processes.",
+      placeholder: "zapier-projects-placeholder"
     },
     {
-      title: "Content Repurposing System",
-      description: "AI-powered content automation that repurposes blog posts into social media content across multiple platforms.",
-      tags: ["Content AI", "Social Media", "Multi-platform"],
-      category: "Content Automation"
+      title: "Make.com Projects", 
+      description: "Complex automation scenarios built with Make.com for sophisticated business integrations.",
+      placeholder: "make-projects-placeholder"
     },
     {
-      title: "WordPress Form Integration",
-      description: "Complete form automation system connecting WordPress contact forms to CRM and email marketing platforms.",
-      tags: ["WordPress", "Forms", "CRM Integration"],
-      category: "Web Integration"
+      title: "GHL Automation",
+      description: "Go High Level automation systems for lead management, SMS campaigns, and sales funnels.",
+      placeholder: "ghl-automation-placeholder"
     },
     {
-      title: "Lead Enrichment Pipeline",
-      description: "Automated lead qualification and enrichment system that enhances contact data and scores prospects.",
-      tags: ["Lead Generation", "Data Enrichment", "CRM"],
-      category: "Sales Automation"
-    },
-    {
-      title: "GHL Leads Automation",
-      description: "Go High Level automation for lead capture with SMS proposals and follow-up sequences.",
-      tags: ["Go High Level", "SMS", "Lead Capture"],
-      category: "CRM Automation"
-    },
-    {
-      title: "Multi-Platform Email Scheduler",
-      description: "Scheduled email campaigns across multiple platforms with personalization and A/B testing.",
-      tags: ["Email Marketing", "Scheduling", "Personalization"],
-      category: "Email Automation"
-    },
-    {
-      title: "Company Leads Workflow",
-      description: "Enterprise-grade lead management system with automated scoring, routing, and nurturing sequences.",
-      tags: ["Enterprise", "Lead Scoring", "Workflow"],
-      category: "Lead Management"
-    },
-    {
-      title: "Webhook Integration System",
-      description: "Custom webhook solutions for real-time data synchronization between multiple business applications.",
-      tags: ["Webhooks", "Real-time", "Integration"],
-      category: "API Integration"
+      title: "n8n Automation Projects",
+      description: "Open-source automation workflows using n8n for custom business process optimization.",
+      placeholder: "n8n-projects-placeholder"
     }
   ];
 
@@ -67,7 +39,7 @@ const Portfolio = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 gap-8">
             {projects.map((project, index) => (
               <Card 
                 key={index}
@@ -75,31 +47,19 @@ const Portfolio = () => {
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <CardHeader>
-                  <div className="flex items-start justify-between mb-2">
-                    <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20">
-                      {project.category}
-                    </Badge>
-                    <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                  </div>
-                  <CardTitle className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">
+                  <CardTitle className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
                     {project.title}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground leading-relaxed mb-4">
+                  {/* Image placeholder - will be replaced with actual images */}
+                  <div className="w-full h-48 bg-muted/50 rounded-lg mb-4 flex items-center justify-center border-2 border-dashed border-border/30">
+                    <p className="text-muted-foreground text-sm">Image coming soon</p>
+                  </div>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
                     {project.description}
                   </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag, tagIndex) => (
-                      <Badge 
-                        key={tagIndex} 
-                        variant="outline" 
-                        className="text-xs border-border/50 text-muted-foreground"
-                      >
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
                 </CardContent>
               </Card>
             ))}
