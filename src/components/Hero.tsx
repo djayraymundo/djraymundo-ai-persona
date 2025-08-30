@@ -14,24 +14,14 @@ const Hero = () => {
                 DJ
               </h1>
               <h2 className="font-display text-3xl md:text-5xl lg:text-6xl font-black tracking-tight -mt-4">
-                BRAND
+                RAYMUNDO
               </h2>
-              <h3 className="font-display text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight">
-                PORTFOLIO
-              </h3>
             </div>
             
             <div className="space-y-4">
               <p className="text-xl md:text-2xl font-bold">
-                CREATIVE
+                AI AUTOMATION SPECIALIST
               </p>
-              <p className="text-xl md:text-2xl font-bold">
-                STUDIO
-              </p>
-            </div>
-
-            <div className="space-y-2 text-lg">
-              <p>+63 123 4567</p>
             </div>
           </div>
 
@@ -39,7 +29,7 @@ const Hero = () => {
           <div className="relative">
             <div className="bg-background text-foreground rounded-lg p-8 aspect-square flex items-center justify-center">
               <img 
-                src={heroImage} 
+                src="/lovable-uploads/70d37b08-7f7a-4ea4-9a81-5385ed612be7.png" 
                 alt="DJ Raymundo - AI Automations Specialist" 
                 className="w-full h-full object-cover rounded-lg grayscale"
               />
