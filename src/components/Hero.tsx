@@ -18,9 +18,42 @@ const Hero = () => {
               </h2>
             </div>
             
-            <div className="space-y-4">
+            <div className="space-y-6">
               <p className="text-xl md:text-2xl font-bold">
                 AI AUTOMATION SPECIALIST
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button 
+                  asChild
+                  size="lg"
+                  className="bg-primary text-primary-foreground hover:bg-primary/90"
+                >
+                  <a 
+                    href="https://www.onlinejobs.ph/jobseekers/info/1467140" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2"
+                  >
+                    Hire Me
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </Button>
+                
+                <Button 
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-background"
+                >
+                  <a href="#portfolio" className="flex items-center gap-2">
+                    See my Work
+                  </a>
+                </Button>
+              </div>
+              
+              <p className="text-lg md:text-xl italic text-primary-foreground/80 mt-8">
+                "Turning clicks into flows, and flows into freedom."
               </p>
             </div>
           </div>

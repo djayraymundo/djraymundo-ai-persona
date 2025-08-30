@@ -16,12 +16,10 @@ const Navigation = () => {
   }, []);
 
   const menuItems = [
+    { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
     { label: "Services", href: "#services" },
-    { label: "Portfolio", href: "#portfolio" },
-    { label: "Experience", href: "#experience" },
-    { label: "Testimonials", href: "#testimonials" },
-    { label: "Contact", href: "#contact" }
+    { label: "Portfolio", href: "#portfolio" }
   ];
 
   const handleMenuClick = (href: string) => {
@@ -38,10 +36,8 @@ const Navigation = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="font-display font-bold text-2xl">
-            <span className="bg-gradient-primary bg-clip-text text-transparent">
-              DJ RAYMUNDO
-            </span>
+          <div className="font-display font-bold text-2xl text-foreground">
+            DJ RAYMUNDO
           </div>
 
           {/* Desktop Menu */}
@@ -57,7 +53,7 @@ const Navigation = () => {
             ))}
             <Button 
               onClick={() => handleMenuClick('#contact')}
-              className="btn-glow bg-gradient-primary hover:opacity-90 text-primary-foreground font-semibold"
+              className="btn-glow bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
             >
               Let's Talk
             </Button>
@@ -91,7 +87,7 @@ const Navigation = () => {
               ))}
               <Button 
                 onClick={() => handleMenuClick('#contact')}
-                className="btn-glow bg-gradient-primary hover:opacity-90 text-primary-foreground font-semibold w-fit mt-4"
+                className="btn-glow bg-primary text-primary-foreground hover:bg-primary/90 font-semibold w-fit mt-4"
               >
                 Let's Talk
               </Button>
