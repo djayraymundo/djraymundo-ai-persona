@@ -1,6 +1,12 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { ExternalLink, X } from "lucide-react";
+import { useState } from "react";
+import zapierCover from "@/assets/zapier-cover.jpg";
+import makeCover from "@/assets/make-cover.jpg";
+import ghlCover from "@/assets/ghl-cover.jpg";
+import n8nCover from "@/assets/n8n-cover.jpg";
 
 const Portfolio = () => {
   const zapierImages = [
@@ -24,28 +30,38 @@ const Portfolio = () => {
     "/lovable-uploads/94ff5f08-e9f6-426f-9a36-05f29dea621e.png"
   ];
 
+  const n8nImages = [
+    "/lovable-uploads/f157cdca-2645-4fb4-a839-70bddc30734c.png"
+  ];
+
   const projects = [
     {
       title: "Zapier Projects",
       description: "Advanced automation workflows using Zapier to connect apps and streamline business processes.",
-      images: zapierImages
+      images: zapierImages,
+      coverImage: zapierCover
     },
     {
       title: "Make.com Projects", 
       description: "Complex automation scenarios built with Make.com for sophisticated business integrations.",
-      images: makeImages
+      images: makeImages,
+      coverImage: makeCover
     },
     {
       title: "GHL Automation",
       description: "Go High Level automation systems for lead management, SMS campaigns, and sales funnels.",
-      images: ghlImages
+      images: ghlImages,
+      coverImage: ghlCover
     },
     {
       title: "n8n Automation Projects",
       description: "Open-source automation workflows using n8n for custom business process optimization.",
-      placeholder: "n8n-projects-placeholder"
+      images: n8nImages,
+      coverImage: n8nCover
     }
   ];
+
+  const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
 
   return (
     <section id="portfolio" className="py-20 bg-muted/30">
@@ -62,81 +78,61 @@ const Portfolio = () => {
 
           <div className="grid md:grid-cols-2 gap-8">
             {projects.map((project, index) => (
-              <Card 
-                key={index}
-                className="bg-card/50 border-border/50 shadow-card hover:shadow-glow transition-all duration-300 group hover:-translate-y-2 fade-in-up cursor-pointer"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <CardHeader>
-                  <CardTitle className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
-                    {project.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {/* Display images for automation projects or placeholder for others */}
-                  {project.images ? (
-                    <div className="w-full h-48 mb-4 overflow-hidden rounded-lg">
-                      {project.images.length === 2 ? (
-                        /* Layout for 2 images */
-                        <div className="flex gap-2 h-full">
-                          <div className="flex-1">
-                            <img 
-                              src={project.images[0]} 
-                              alt="Automation workflow" 
-                              className="w-full h-full object-cover rounded-lg hover:scale-105 transition-transform duration-300"
-                            />
-                          </div>
-                          <div className="flex-1">
-                            <img 
-                              src={project.images[1]} 
-                              alt="Automation workflow" 
-                              className="w-full h-full object-cover rounded-lg hover:scale-105 transition-transform duration-300"
-                            />
-                          </div>
+              <Dialog key={index}>
+                <DialogTrigger asChild>
+                  <Card 
+                    className="bg-card/50 border-border/50 shadow-card hover:shadow-glow transition-all duration-300 group hover:-translate-y-2 fade-in-up cursor-pointer"
+                    style={{ animationDelay: `${index * 0.1}s` }}
+                  >
+                    <CardHeader>
+                      <CardTitle className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                        {project.title}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {/* Display striking cover image */}
+                      <div className="w-full h-48 mb-4 overflow-hidden rounded-lg relative">
+                        <img 
+                          src={project.coverImage} 
+                          alt={`${project.title} cover`} 
+                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-lg"></div>
+                        <div className="absolute bottom-4 left-4 text-white">
+                          <p className="text-sm font-medium">Click to view projects</p>
                         </div>
-                      ) : (
-                        /* Layout for 3+ images */
-                        <div className="flex gap-2 h-full">
-                          <div className="flex-1">
-                            <img 
-                              src={project.images[0]} 
-                              alt="Automation workflow" 
-                              className="w-full h-full object-cover rounded-lg hover:scale-105 transition-transform duration-300"
-                            />
-                          </div>
-                          <div className="flex-1 grid grid-rows-2 gap-2">
-                            <img 
-                              src={project.images[1]} 
-                              alt="Automation workflow" 
-                              className="w-full h-full object-cover rounded-lg hover:scale-105 transition-transform duration-300"
-                            />
-                            <div className="relative">
-                              <img 
-                                src={project.images[2]} 
-                                alt="Automation workflow" 
-                                className="w-full h-full object-cover rounded-lg"
-                              />
-                              {project.images.length > 3 && (
-                                <div className="absolute inset-0 bg-black/50 rounded-lg flex items-center justify-center">
-                                  <span className="text-white font-semibold">+{project.images.length - 3} more</span>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="w-full h-48 bg-muted/50 rounded-lg mb-4 flex items-center justify-center border-2 border-dashed border-border/30">
-                      <p className="text-muted-foreground text-sm">Image coming soon</p>
-                    </div>
-                  )}
+                      </div>
+                      
+                      <p className="text-muted-foreground leading-relaxed">
+                        {project.description}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </DialogTrigger>
+                
+                <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+                  <DialogHeader>
+                    <DialogTitle className="text-2xl font-bold">{project.title}</DialogTitle>
+                  </DialogHeader>
                   
-                  <p className="text-muted-foreground leading-relaxed">
-                    {project.description}
-                  </p>
-                </CardContent>
-              </Card>
+                  <div className="space-y-4">
+                    <p className="text-muted-foreground text-lg">{project.description}</p>
+                    
+                    {/* Display original project images in modal */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {project.images?.map((image, imgIndex) => (
+                        <div key={imgIndex} className="rounded-lg overflow-hidden">
+                          <img 
+                            src={image} 
+                            alt={`${project.title} workflow ${imgIndex + 1}`}
+                            className="w-full h-auto object-cover hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </DialogContent>
+              </Dialog>
             ))}
           </div>
         </div>
