@@ -1,43 +1,8 @@
-import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { useToast } from "@/hooks/use-toast";
-import { Mail, MessageSquare, Send, Phone, MapPin } from "lucide-react";
+import { Mail, MessageSquare, MapPin, Linkedin, ExternalLink } from "lucide-react";
 
 const Contact = () => {
-  const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    message: ""
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate form submission
-    setTimeout(() => {
-      toast({
-        title: "Message sent!",
-        description: "Thank you for reaching out. I'll get back to you within 24 hours.",
-      });
-      setFormData({ firstName: "", lastName: "", email: "", message: "" });
-      setIsSubmitting(false);
-    }, 1000);
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value
-    }));
-  };
 
   const contactInfo = [
     {
@@ -47,16 +12,34 @@ const Contact = () => {
       link: "mailto:djay.raymundo@gmail.com"
     },
     {
-      icon: <MessageSquare className="h-6 w-6" />,
-      title: "Let's Connect",
-      content: "Schedule a consultation",
-      link: "#"
+      icon: <Linkedin className="h-6 w-6" />,
+      title: "LinkedIn",
+      content: "Connect with me professionally",
+      link: "https://www.linkedin.com/in/djraymundo"
     },
     {
       icon: <MapPin className="h-6 w-6" />,
       title: "Location",
       content: "Available Worldwide (Remote)",
       link: null
+    }
+  ];
+
+  const professionalProfiles = [
+    {
+      name: "OnlineJobs.ph",
+      url: "https://www.onlinejobs.ph/jobseekers/info/1467140",
+      description: "View my OLJ profile and testimonials"
+    },
+    {
+      name: "Upwork",
+      url: "https://www.upwork.com/freelancers/~016c6d2e0242c7057a",
+      description: "Check my Upwork portfolio and reviews"
+    },
+    {
+      name: "LinkedIn",
+      url: "https://www.linkedin.com/in/djraymundo",
+      description: "Connect with me on LinkedIn"
     }
   ];
 
@@ -88,6 +71,8 @@ const Contact = () => {
                       {info.link ? (
                         <a 
                           href={info.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="text-muted-foreground hover:text-primary transition-colors"
                         >
                           {info.content}
@@ -123,8 +108,8 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* Contact Form */}
-            <div className="fade-in-up">
+            {/* Message Button & Professional Profiles */}
+            <div className="fade-in-up space-y-8">
               <Card className="bg-card/50 border-border/50 shadow-card">
                 <CardHeader>
                   <CardTitle className="text-xl font-bold text-primary">
@@ -132,71 +117,52 @@ const Contact = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="firstName">First Name</Label>
-                        <Input
-                          id="firstName"
-                          name="firstName"
-                          value={formData.firstName}
-                          onChange={handleChange}
-                          placeholder="Enter your first name"
-                          required
-                          className="bg-background/50 border-border/50"
-                        />
+                  <p className="text-muted-foreground mb-6">
+                    Ready to discuss your automation needs? Click the button below to open your email app and send me a message directly.
+                  </p>
+                  <Button 
+                    asChild
+                    className="w-full btn-glow bg-gradient-primary hover:opacity-90 text-primary-foreground font-semibold"
+                  >
+                    <a href="mailto:djay.raymundo@gmail.com?subject=Automation Inquiry&body=Hi DJ,%0D%0A%0D%0AI'm interested in discussing automation solutions for my business.%0D%0A%0D%0APlease tell me more about your services.%0D%0A%0D%0AThank you!">
+                      <Mail className="mr-2 h-4 w-4" />
+                      Send Message
+                    </a>
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-card/50 border-border/50 shadow-card">
+                <CardHeader>
+                  <CardTitle className="text-xl font-bold text-primary">
+                    Professional Profiles
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {professionalProfiles.map((profile, index) => (
+                      <div key={index} className="flex items-center justify-between p-4 rounded-lg bg-background/50 border border-border/50">
+                        <div>
+                          <h4 className="font-semibold text-foreground">{profile.name}</h4>
+                          <p className="text-sm text-muted-foreground">{profile.description}</p>
+                        </div>
+                        <Button
+                          asChild
+                          variant="outline"
+                          size="sm"
+                          className="hover:bg-primary hover:text-primary-foreground"
+                        >
+                          <a 
+                            href={profile.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <ExternalLink className="h-4 w-4" />
+                          </a>
+                        </Button>
                       </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="lastName">Last Name</Label>
-                        <Input
-                          id="lastName"
-                          name="lastName"
-                          value={formData.lastName}
-                          onChange={handleChange}
-                          placeholder="Enter your last name"
-                          required
-                          className="bg-background/50 border-border/50"
-                        />
-                      </div>
-                    </div>
-                    
-                    <div className="space-y-2">
-                      <Label htmlFor="email">Email</Label>
-                      <Input
-                        id="email"
-                        name="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="Enter your email address"
-                        required
-                        className="bg-background/50 border-border/50"
-                      />
-                    </div>
-                    
-                    <div className="space-y-2">
-                      <Label htmlFor="message">Message</Label>
-                      <Textarea
-                        id="message"
-                        name="message"
-                        value={formData.message}
-                        onChange={handleChange}
-                        placeholder="Tell me about your automation needs..."
-                        rows={6}
-                        required
-                        className="bg-background/50 border-border/50 resize-none"
-                      />
-                    </div>
-                    
-                    <Button 
-                      type="submit" 
-                      disabled={isSubmitting}
-                      className="w-full btn-glow bg-gradient-primary hover:opacity-90 text-primary-foreground font-semibold"
-                    >
-                      {isSubmitting ? "Sending..." : "Send Message"}
-                      <Send className="ml-2 h-4 w-4" />
-                    </Button>
-                  </form>
+                    ))}
+                  </div>
                 </CardContent>
               </Card>
             </div>
