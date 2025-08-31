@@ -105,11 +105,11 @@ const Contact = () => {
                 <ul className="space-y-2 text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <span className="text-primary mt-1">•</span>
-                    <span>5+ years of automation expertise</span>
+                    <span>Extensive automation expertise</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-primary mt-1">•</span>
-                    <span>100+ successful automation projects</span>
+                    <span>Proven track record with successful automation projects</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-primary mt-1">•</span>
