@@ -9,14 +9,14 @@ const About = () => {
   ];
 
   return (
-    <section id="about" className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
+    <section id="about" className="py-12 sm:py-20 bg-muted/30">
+      <div className="container mx-auto px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16 fade-in">
-            <h2 className="text-4xl md:text-5xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-4">
+          <div className="text-center mb-12 sm:mb-16 fade-in">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-4">
               About Me
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto px-4">
               Transforming businesses through intelligent automation and seamless digital workflows
             </p>
           </div>
@@ -25,7 +25,7 @@ const About = () => {
             {/* About Content */}
             <div className="fade-in-up">
               <Card className="bg-card/50 border-border/50 shadow-card">
-                <CardContent className="p-8">
+                <CardContent className="p-4 sm:p-6 md:p-8">
                   <h3 className="text-2xl font-bold text-primary mb-6">
                     Automation Specialist & Virtual Assistant
                   </h3>
