@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ExternalLink, X } from "lucide-react";
 import { useState } from "react";
@@ -31,7 +32,8 @@ const Portfolio = () => {
   ];
 
   const n8nImages = [
-    "/lovable-uploads/f157cdca-2645-4fb4-a839-70bddc30734c.png"
+    "/lovable-uploads/f157cdca-2645-4fb4-a839-70bddc30734c.png",
+    "/lovable-uploads/9e808714-3fde-446f-8199-5086833b0259.png"
   ];
 
   const projects = [
@@ -98,8 +100,10 @@ const Portfolio = () => {
                           className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-lg"></div>
-                        <div className="absolute bottom-4 left-4 text-white">
-                          <p className="text-sm font-medium">Click to view projects</p>
+                        <div className="absolute bottom-4 left-4">
+                          <Button variant="secondary" size="sm" className="text-sm font-medium">
+                            View Projects
+                          </Button>
                         </div>
                       </div>
                       
