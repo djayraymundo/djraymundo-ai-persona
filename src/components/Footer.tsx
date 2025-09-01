@@ -24,22 +24,10 @@ const Footer = () => {
               <h3 className="font-display font-bold text-2xl bg-gradient-primary bg-clip-text text-transparent mb-4">
                 DJ RAYMUNDO
               </h3>
-              <p className="text-muted-foreground leading-relaxed mb-6">
+              <p className="text-muted-foreground leading-relaxed">
                 AI Automations Specialist transforming businesses through intelligent automation 
                 and seamless digital workflows.
               </p>
-              <div className="flex items-center gap-4">
-                {socialLinks.map((social, index) => (
-                  <a
-                    key={index}
-                    href={social.href}
-                    aria-label={social.label}
-                    className="text-muted-foreground hover:text-primary transition-colors duration-200 p-2 hover:bg-primary/10 rounded-lg"
-                  >
-                    {social.icon}
-                  </a>
-                ))}
-              </div>
             </div>
 
             {/* Quick Links */}
