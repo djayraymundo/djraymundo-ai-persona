@@ -51,7 +51,7 @@ const Hero = () => {
             <div className="flex items-center justify-center">
               <div className="relative">
                 <img 
-                  src="/lovable-uploads/77d330f2-173e-4361-a9d6-5ce8aed4f079.png"
+                  src="/lovable-uploads/c1cb04d0-73fe-4ff5-9c0a-acfbe3c3bc3f.png"
                   alt="DJ Raymundo - AI Automations Specialist" 
                   className="w-80 h-80 lg:w-96 lg:h-96 object-cover rounded-full shadow-lg"
                 />
