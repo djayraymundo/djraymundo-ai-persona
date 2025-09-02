@@ -4,10 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ExternalLink, X } from "lucide-react";
 import { useState } from "react";
-import zapierCover from "@/assets/zapier-cover.jpg";
-import makeCover from "@/assets/make-cover.jpg";
-import ghlCover from "@/assets/ghl-cover.jpg";
-import n8nCover from "@/assets/n8n-cover.jpg";
+import zapierCover from "@/assets/zapier-cover-minimal.jpg";
+import makeCover from "@/assets/make-cover-minimal.jpg";
+import ghlCover from "@/assets/ghl-cover-minimal.jpg";
+import n8nCover from "@/assets/n8n-cover-minimal.jpg";
 
 const Portfolio = () => {
   const zapierImages = [

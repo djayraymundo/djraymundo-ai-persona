@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Download } from "lucide-react";
-import heroImage from "@/assets/hero-workspace.jpg";
+import profilePhoto from "@/assets/profile-photo-new.png";
 
 const Hero = () => {
   return (
@@ -37,7 +37,7 @@ const Hero = () => {
                 asChild
                 variant="outline"
                 size="lg"
-                className="border-border hover:bg-muted font-medium"
+                className="border-muted-foreground/20 text-muted-foreground hover:bg-muted/50 font-medium"
               >
                 <a href="#contact">
                   Contact
@@ -51,9 +51,9 @@ const Hero = () => {
             <div className="flex items-center justify-center">
               <div className="relative">
                 <img 
-                  src="/lovable-uploads/1b8c28a3-71ed-40b0-8a0f-eb5c142e0d4d.png"
+                  src="/lovable-uploads/77d330f2-173e-4361-a9d6-5ce8aed4f079.png"
                   alt="DJ Raymundo - AI Automations Specialist" 
-                  className="w-full h-auto max-w-sm lg:max-w-md object-cover rounded-2xl shadow-lg"
+                  className="w-80 h-80 lg:w-96 lg:h-96 object-cover rounded-full shadow-lg"
                 />
               </div>
             </div>
