@@ -11,10 +11,10 @@ const Hero = () => {
           <div className="space-y-8 text-center lg:text-left">
             <div className="space-y-2">
               <p className="text-muted-foreground text-lg uppercase tracking-wider font-medium">
-                AI Automations Specialist & Business Process Expert
+                AI Automations Specialist
               </p>
               <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight tracking-tight text-foreground">
-                I craft intelligent systems and streamlined business processes.
+                I design intelligent systems and optimized business processes that drive efficiency and innovation.
               </h1>
             </div>
             
