@@ -148,9 +148,9 @@ const Contact = () => {
                         </div>
                         <Button
                           asChild
-                          variant="outline"
+                          variant="secondary"
                           size="sm"
-                          className="hover:bg-primary hover:text-primary-foreground"
+                          className="bg-muted hover:bg-muted/80 text-foreground border border-border"
                         >
                           <a 
                             href={profile.url}
