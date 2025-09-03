@@ -46,7 +46,7 @@ const About = () => {
                       I make businesses run like precision engines.
                     </p>
                     
-                    <p className="font-semibold text-accent">
+                    <p className="font-semibold text-primary">
                       I don't just automate tasks. I create systems that think ahead, adapt instantly, and keep everything moving without missing a beat.
                     </p>
                   </div>

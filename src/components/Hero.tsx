@@ -14,7 +14,7 @@ const Hero = () => {
                 AI Automations Specialist
               </p>
               <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight tracking-tight text-foreground">
-                I design intelligent systems and optimized business processes that drive efficiency and innovation.
+                Turning clicks into flows, and flows into freedom.
               </h1>
             </div>
             
