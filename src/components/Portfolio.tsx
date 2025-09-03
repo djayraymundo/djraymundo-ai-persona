@@ -83,7 +83,7 @@ const Portfolio = () => {
               <Dialog key={index}>
                 <DialogTrigger asChild>
                   <Card 
-                    className="bg-card/50 border-border/50 shadow-card hover:shadow-glow transition-all duration-300 group hover:-translate-y-2 fade-in-up cursor-pointer"
+                    className="bg-card/50 border-border/50 shadow-card hover:shadow-glow transition-all duration-300 group hover:-translate-y-2 fade-in-up cursor-pointer hover-scale"
                     style={{ animationDelay: `${index * 0.1}s` }}
                   >
                     <CardHeader>
