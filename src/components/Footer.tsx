@@ -15,6 +15,9 @@ const Footer = () => {
               <a href="#services" className="text-muted-foreground hover:text-foreground transition-colors">
                 Services
               </a>
+              <a href="#techstack" className="text-muted-foreground hover:text-foreground transition-colors">
+                Tech Stack
+              </a>
               <a href="#portfolio" className="text-muted-foreground hover:text-foreground transition-colors">
                 Portfolio
               </a>
