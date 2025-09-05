@@ -53,7 +53,7 @@ const Hero = () => {
                 <img 
                   src="/lovable-uploads/c1cb04d0-73fe-4ff5-9c0a-acfbe3c3bc3f.png"
                   alt="DJ Raymundo - AI Automations Specialist" 
-                  className="w-80 h-80 lg:w-96 lg:h-96 object-cover rounded-full shadow-lg"
+                  className="w-80 h-80 lg:w-96 lg:h-96 object-cover rounded-full shadow-glow"
                 />
               </div>
             </div>

@@ -26,7 +26,7 @@ const About = () => {
             <div className="fade-in-up">
               <Card className="bg-card/50 border-border/50 shadow-card">
                 <CardContent className="p-4 sm:p-6 md:p-8">
-                  <h3 className="text-2xl font-bold text-primary mb-6">
+                  <h3 className="text-2xl font-bold text-primary mb-6 text-center">
                     Automation Specialist & Virtual Assistant
                   </h3>
                   
