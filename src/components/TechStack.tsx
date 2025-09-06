@@ -10,6 +10,7 @@ import perplexityIcon from "@/assets/icons/perplexity.png";
 import claudeIcon from "@/assets/icons/claude.png";
 import geminiIcon from "@/assets/icons/gemini.png";
 import mondayIcon from "@/assets/icons/monday.png";
+import assistableIcon from "@/assets/icons/assistable.png";
 
 interface SoftwareTool {
   name: string;
@@ -27,6 +28,7 @@ const softwareTools: SoftwareTool[] = [
   { name: "Claude", icon: claudeIcon, category: "AI" },
   { name: "Gemini", icon: geminiIcon, category: "AI" },
   { name: "Monday.com", icon: mondayIcon, category: "Project Management" },
+  { name: "Assistable.ai", icon: assistableIcon, category: "AI" },
 ];
 
 const TechStack = () => {
