@@ -61,41 +61,46 @@ const TechStack = () => {
   return (
     <section id="techstack" className="py-20 bg-background">
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto text-center mb-16">
+        <div className="max-w-4xl mx-auto text-center mb-12">
           <h2 className="font-display font-bold text-4xl text-foreground mb-4">
-            Technology Stack
+            Tools & Technologies
           </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed">
-            The powerful tools and platforms I leverage to deliver exceptional automation solutions
-          </p>
         </div>
 
-        <Card className="bg-card/50 border-border/50 shadow-card">
-          <CardContent className="p-8">
-            <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-6">
-              {softwareTools.map((tool, index) => (
-                <div
-                  key={tool.name}
-                  className="group relative animate-fade-in"
-                  style={{ animationDelay: `${index * 50}ms` }}
-                >
-                  <div className="flex flex-col items-center space-y-2 p-3 rounded-lg hover:bg-muted/50 transition-all duration-300 transform hover:scale-110">
-                    <div className="w-12 h-12 flex items-center justify-center">
-                      <img
-                        src={tool.icon}
-                        alt={`${tool.name} logo`}
-                        className="w-10 h-10 object-contain transition-transform duration-300 group-hover:scale-110"
-                      />
-                    </div>
-                    <span className="text-xs text-muted-foreground text-center font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      {tool.name}
-                    </span>
-                  </div>
+        <div className="relative overflow-hidden">
+          <div className="flex animate-marquee space-x-8">
+            {/* First set of tools */}
+            {softwareTools.map((tool) => (
+              <div
+                key={`first-${tool.name}`}
+                className="flex-shrink-0 group"
+              >
+                <div className="flex items-center justify-center w-16 h-16 p-2 rounded-lg bg-card/50 border border-border/50 hover:bg-card transition-all duration-300 hover:scale-110">
+                  <img
+                    src={tool.icon}
+                    alt={`${tool.name} logo`}
+                    className="w-10 h-10 object-contain"
+                  />
                 </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+              </div>
+            ))}
+            {/* Duplicate set for seamless loop */}
+            {softwareTools.map((tool) => (
+              <div
+                key={`second-${tool.name}`}
+                className="flex-shrink-0 group"
+              >
+                <div className="flex items-center justify-center w-16 h-16 p-2 rounded-lg bg-card/50 border border-border/50 hover:bg-card transition-all duration-300 hover:scale-110">
+                  <img
+                    src={tool.icon}
+                    alt={`${tool.name} logo`}
+                    className="w-10 h-10 object-contain"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
