@@ -47,7 +47,7 @@ const TechStack = () => {
                 key={`first-${tool.name}`}
                 className="flex-shrink-0 group"
               >
-                <div className="flex items-center justify-center w-20 h-20 p-3 rounded-lg bg-card/50 border border-border/50 hover:bg-card transition-all duration-300 hover:scale-110">
+                <div className="flex items-center justify-center w-20 h-20 p-3 rounded-lg hover:scale-110 transition-all duration-300">
                   <img
                     src={tool.icon}
                     alt={`${tool.name} logo`}
@@ -62,7 +62,7 @@ const TechStack = () => {
                 key={`second-${tool.name}`}
                 className="flex-shrink-0 group"
               >
-                <div className="flex items-center justify-center w-20 h-20 p-3 rounded-lg bg-card/50 border border-border/50 hover:bg-card transition-all duration-300 hover:scale-110">
+                <div className="flex items-center justify-center w-20 h-20 p-3 rounded-lg hover:scale-110 transition-all duration-300">
                   <img
                     src={tool.icon}
                     alt={`${tool.name} logo`}
