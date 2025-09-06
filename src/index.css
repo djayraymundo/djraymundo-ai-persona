@@ -197,7 +197,7 @@ All colors MUST be HSL.
 
   /* Marquee animation */
   .animate-marquee {
-    animation: marquee 30s linear infinite;
+    animation: marquee 15s linear infinite;
   }
 
   @keyframes marquee {
