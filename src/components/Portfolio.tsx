@@ -34,7 +34,7 @@ const Portfolio = () => {
   const n8nImages = [
     "/lovable-uploads/f157cdca-2645-4fb4-a839-70bddc30734c.png",
     "/lovable-uploads/9e808714-3fde-446f-8199-5086833b0259.png",
-    "/lovable-uploads/n8n-workflow-advanced.png"
+    "/lovable-uploads/n8n-user-workflow.png"
   ];
 
   const projects = [
@@ -58,7 +58,7 @@ const Portfolio = () => {
     },
     {
       title: "n8n Automation Projects",
-      description: "Open-source automation workflows using n8n for custom business process optimization.",
+      description: "Custom n8n automation workflows featuring Google Drive triggers, AI integrations with ChatGPT and Gemini, database operations, and multi-platform notifications through Slack and email.",
       images: n8nImages,
       coverImage: n8nCover
     }
