@@ -34,7 +34,7 @@ const Portfolio = () => {
   const n8nImages = [
     "/lovable-uploads/f157cdca-2645-4fb4-a839-70bddc30734c.png",
     "/lovable-uploads/9e808714-3fde-446f-8199-5086833b0259.png",
-    "/lovable-uploads/n8n-user-workflow.png"
+    "/lovable-uploads/n8n-workflow-video.png"
   ];
 
   const projects = [
