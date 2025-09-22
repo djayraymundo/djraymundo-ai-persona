@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Mail, MessageSquare, MapPin, Linkedin, ExternalLink } from "lucide-react";
+import { Mail, MessageSquare, MapPin, Linkedin, ExternalLink, Calendar } from "lucide-react";
 
 const Contact = () => {
 
@@ -113,16 +113,33 @@ const Contact = () => {
               <Card className="bg-card/50 border-border/50 shadow-card">
                 <CardHeader>
                   <CardTitle className="text-xl font-bold text-primary">
-                    Send Me a Message
+                    Book a Call with Me
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-6">
-                    Ready to discuss your automation needs? Click the button below to open your email app and send me a message directly.
+                    Schedule a 30-minute consultation to discuss your automation needs and explore how I can help streamline your business processes.
                   </p>
                   <Button 
                     asChild
-                    className="w-full btn-glow bg-gradient-primary hover:opacity-90 text-primary-foreground font-semibold"
+                    className="w-full btn-glow bg-gradient-primary hover:opacity-90 text-primary-foreground font-semibold mb-4"
+                  >
+                    <a 
+                      href="https://calendly.com/djay-raymundo/30min"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Calendar className="mr-2 h-4 w-4" />
+                      Schedule Call
+                    </a>
+                  </Button>
+                  <div className="text-center">
+                    <span className="text-sm text-muted-foreground">or</span>
+                  </div>
+                  <Button 
+                    asChild
+                    variant="outline"
+                    className="w-full mt-4"
                   >
                     <a href="mailto:djay.raymundo@gmail.com?subject=Automation Inquiry&body=Hi DJ,%0D%0A%0D%0AI'm interested in discussing automation solutions for my business.%0D%0A%0D%0APlease tell me more about your services.%0D%0A%0D%0AThank you!">
                       <Mail className="mr-2 h-4 w-4" />
