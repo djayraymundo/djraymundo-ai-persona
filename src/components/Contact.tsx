@@ -138,8 +138,7 @@ const Contact = () => {
                   </div>
                   <Button 
                     asChild
-                    variant="outline"
-                    className="w-full mt-4"
+                    className="w-full btn-glow bg-gradient-primary hover:opacity-90 text-primary-foreground font-semibold mt-4"
                   >
                     <a href="mailto:djay.raymundo@gmail.com?subject=Automation Inquiry&body=Hi DJ,%0D%0A%0D%0AI'm interested in discussing automation solutions for my business.%0D%0A%0D%0APlease tell me more about your services.%0D%0A%0D%0AThank you!">
                       <Mail className="mr-2 h-4 w-4" />
