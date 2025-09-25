@@ -66,6 +66,7 @@ const Portfolio = () => {
   ];
 
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
+  const [fullSizeImage, setFullSizeImage] = useState<string | null>(null);
 
   return (
     <section id="portfolio" className="py-20 bg-muted/30">
@@ -127,7 +128,7 @@ const Portfolio = () => {
                     {/* Display original project images in modal */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {project.images?.map((image, imgIndex) => (
-                        <div key={imgIndex} className="rounded-lg overflow-hidden">
+                        <div key={imgIndex} className="rounded-lg overflow-hidden cursor-pointer hover:opacity-80 transition-opacity" onClick={() => setFullSizeImage(image)}>
                           <img 
                             src={image} 
                             alt={`${project.title} workflow ${imgIndex + 1}`}
@@ -143,6 +144,27 @@ const Portfolio = () => {
           </div>
         </div>
       </div>
+      
+      {/* Full-size image dialog */}
+      <Dialog open={!!fullSizeImage} onOpenChange={() => setFullSizeImage(null)}>
+        <DialogContent className="max-w-[95vw] max-h-[95vh] p-2">
+          <div className="relative w-full h-full flex items-center justify-center">
+            <img 
+              src={fullSizeImage || ""} 
+              alt="Full size view"
+              className="max-w-full max-h-full object-contain"
+            />
+            <Button
+              variant="outline"
+              size="icon"
+              className="absolute top-2 right-2 bg-background/80 backdrop-blur-sm"
+              onClick={() => setFullSizeImage(null)}
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };
