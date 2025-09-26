@@ -36,6 +36,7 @@ const Portfolio = () => {
     "/lovable-uploads/n8n-fb-chatbot.png",
     "/lovable-uploads/n8n-workflow-video.png",
     "/lovable-uploads/n8n-test-project-workflow.png"
+    "/lovable-uploads/n8n-leads-triage.png"
   ];
 
   const projects = [
