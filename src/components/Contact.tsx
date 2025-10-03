@@ -56,60 +56,29 @@ const Contact = () => {
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-12">
-            {/* Contact Info */}
-            <div className="fade-in">
-              <h3 className="text-2xl font-bold text-foreground mb-8">Get In Touch</h3>
-              <div className="space-y-6">
-                {contactInfo.map((info, index) => (
-                  <div key={index} className="flex items-center gap-4">
-                    <div className="text-primary">
-                      {info.icon}
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-foreground">{info.title}</h4>
-                      {info.link ? (
-                        <a 
-                          href={info.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-muted-foreground hover:text-primary transition-colors"
-                        >
-                          {info.content}
-                        </a>
-                      ) : (
-                        <p className="text-muted-foreground">{info.content}</p>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
+          <div className="max-w-2xl mx-auto mb-12 fade-in">
+            <h3 className="text-2xl font-bold text-foreground text-center mb-6">Why Choose Me?</h3>
+            <ul className="space-y-3 text-muted-foreground">
+              <li className="flex items-start gap-2">
+                <span className="text-primary mt-1">•</span>
+                <span>Extensive automation expertise</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-primary mt-1">•</span>
+                <span>Proven track record with successful automation projects</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-primary mt-1">•</span>
+                <span>24/7 support and maintenance</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-primary mt-1">•</span>
+                <span>Custom solutions tailored to your needs</span>
+              </li>
+            </ul>
+          </div>
 
-              <div className="mt-12">
-                <h4 className="font-semibold text-foreground mb-4">Why Choose Me?</h4>
-                <ul className="space-y-2 text-muted-foreground">
-                  <li className="flex items-start gap-2">
-                    <span className="text-primary mt-1">•</span>
-                    <span>Extensive automation expertise</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-primary mt-1">•</span>
-                    <span>Proven track record with successful automation projects</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-primary mt-1">•</span>
-                    <span>24/7 support and maintenance</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-primary mt-1">•</span>
-                    <span>Custom solutions tailored to your needs</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Message Button & Professional Profiles */}
-            <div className="fade-in-up space-y-8">
+          <div className="max-w-2xl mx-auto fade-in-up space-y-8">
               <Card className="bg-card/50 border-border/50 shadow-card">
                 <CardHeader>
                   <CardTitle className="text-xl font-bold text-primary">
@@ -181,7 +150,6 @@ const Contact = () => {
                   </div>
                 </CardContent>
               </Card>
-            </div>
           </div>
         </div>
       </div>
