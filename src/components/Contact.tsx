@@ -132,7 +132,7 @@ const Contact = () => {
 
           <div className="max-w-3xl mx-auto mt-12 fade-in">
             <h3 className="text-2xl font-bold text-foreground text-center mb-6">Why Choose Me?</h3>
-            <ul className="space-y-3 text-muted-foreground text-center">
+            <ul className="grid md:grid-cols-2 gap-4 text-muted-foreground">
               <li className="flex items-start gap-2">
                 <span className="text-primary mt-1">•</span>
                 <span>Extensive automation expertise</span>
