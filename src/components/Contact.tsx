@@ -78,7 +78,41 @@ const Contact = () => {
             </ul>
           </div>
 
-          <div className="max-w-2xl mx-auto fade-in-up space-y-8">
+          <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto fade-in-up">
+              <Card className="bg-card/50 border-border/50 shadow-card">
+                <CardHeader>
+                  <CardTitle className="text-xl font-bold text-primary">
+                    Professional Profiles
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {professionalProfiles.map((profile, index) => (
+                      <div key={index} className="flex items-center justify-between p-4 rounded-lg bg-background/50 border border-border/50">
+                        <div>
+                          <h4 className="font-semibold text-foreground">{profile.name}</h4>
+                          <p className="text-sm text-muted-foreground">{profile.description}</p>
+                        </div>
+                        <Button
+                          asChild
+                          variant="secondary"
+                          size="sm"
+                          className="bg-muted hover:bg-muted/80 text-foreground border border-border"
+                        >
+                          <a 
+                            href={profile.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <ExternalLink className="h-4 w-4" />
+                          </a>
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
               <Card className="bg-card/50 border-border/50 shadow-card">
                 <CardHeader>
                   <CardTitle className="text-xl font-bold text-primary">
@@ -114,40 +148,6 @@ const Contact = () => {
                       Send Message
                     </a>
                   </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-card/50 border-border/50 shadow-card">
-                <CardHeader>
-                  <CardTitle className="text-xl font-bold text-primary">
-                    Professional Profiles
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    {professionalProfiles.map((profile, index) => (
-                      <div key={index} className="flex items-center justify-between p-4 rounded-lg bg-background/50 border border-border/50">
-                        <div>
-                          <h4 className="font-semibold text-foreground">{profile.name}</h4>
-                          <p className="text-sm text-muted-foreground">{profile.description}</p>
-                        </div>
-                        <Button
-                          asChild
-                          variant="secondary"
-                          size="sm"
-                          className="bg-muted hover:bg-muted/80 text-foreground border border-border"
-                        >
-                          <a 
-                            href={profile.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <ExternalLink className="h-4 w-4" />
-                          </a>
-                        </Button>
-                      </div>
-                    ))}
-                  </div>
                 </CardContent>
               </Card>
           </div>
