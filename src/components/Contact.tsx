@@ -56,68 +56,132 @@ const Contact = () => {
             </p>
           </div>
 
-          {/* Why Choose Me - Centered */}
-          <div className="text-center mb-12 fade-in max-w-3xl mx-auto">
-            <h3 className="text-2xl font-bold text-foreground mb-6">Why Choose Me?</h3>
-            <ul className="space-y-3 text-muted-foreground text-left inline-block">
-              <li className="flex items-start gap-3">
-                <span className="text-primary mt-1 text-xl">•</span>
-                <span>Extensive automation expertise</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-primary mt-1 text-xl">•</span>
-                <span>Proven track record with successful automation projects</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-primary mt-1 text-xl">•</span>
-                <span>24/7 support and maintenance</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-primary mt-1 text-xl">•</span>
-                <span>Custom solutions tailored to your needs</span>
-              </li>
-            </ul>
-          </div>
+          <div className="grid lg:grid-cols-2 gap-12">
+            {/* Contact Info */}
+            <div className="fade-in">
+              <h3 className="text-2xl font-bold text-foreground mb-8">Get In Touch</h3>
+              <div className="space-y-6">
+                {contactInfo.map((info, index) => (
+                  <div key={index} className="flex items-center gap-4">
+                    <div className="text-primary">
+                      {info.icon}
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-foreground">{info.title}</h4>
+                      {info.link ? (
+                        <a 
+                          href={info.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-muted-foreground hover:text-primary transition-colors"
+                        >
+                          {info.content}
+                        </a>
+                      ) : (
+                        <p className="text-muted-foreground">{info.content}</p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
 
-          {/* Book a Call - Centered */}
-          <div className="fade-in-up max-w-md mx-auto">
-            <Card className="bg-card/50 border-border/50 shadow-card">
-              <CardHeader>
-                <CardTitle className="text-xl font-bold text-primary">
-                  Book a Call with Me
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground mb-6">
-                  Schedule a 30-minute consultation to discuss your automation needs and explore how I can help streamline your business processes.
-                </p>
-                <Button 
-                  asChild
-                  className="w-full btn-glow bg-gradient-primary hover:opacity-90 text-primary-foreground font-semibold mb-4"
-                >
-                  <a 
-                    href="https://calendly.com/djay-raymundo/30min"
-                    target="_blank"
-                    rel="noopener noreferrer"
+              <div className="mt-12">
+                <h4 className="font-semibold text-foreground mb-4">Why Choose Me?</h4>
+                <ul className="space-y-2 text-muted-foreground">
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary mt-1">•</span>
+                    <span>Extensive automation expertise</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary mt-1">•</span>
+                    <span>Proven track record with successful automation projects</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary mt-1">•</span>
+                    <span>24/7 support and maintenance</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary mt-1">•</span>
+                    <span>Custom solutions tailored to your needs</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Message Button & Professional Profiles */}
+            <div className="fade-in-up space-y-8">
+              <Card className="bg-card/50 border-border/50 shadow-card">
+                <CardHeader>
+                  <CardTitle className="text-xl font-bold text-primary">
+                    Book a Call with Me
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground mb-6">
+                    Schedule a 30-minute consultation to discuss your automation needs and explore how I can help streamline your business processes.
+                  </p>
+                  <Button 
+                    asChild
+                    className="w-full btn-glow bg-gradient-primary hover:opacity-90 text-primary-foreground font-semibold mb-4"
                   >
-                    <Calendar className="mr-2 h-4 w-4" />
-                    Schedule Call
-                  </a>
-                </Button>
-                <div className="text-center">
-                  <span className="text-sm text-muted-foreground">or</span>
-                </div>
-                <Button 
-                  asChild
-                  className="w-full btn-glow bg-gradient-primary hover:opacity-90 text-primary-foreground font-semibold mt-4"
-                >
-                  <a href="mailto:djay.raymundo@gmail.com?subject=Automation Inquiry&body=Hi DJ,%0D%0A%0D%0AI'm interested in discussing automation solutions for my business.%0D%0A%0D%0APlease tell me more about your services.%0D%0A%0D%0AThank you!">
-                    <Mail className="mr-2 h-4 w-4" />
-                    Send Message
-                  </a>
-                </Button>
-              </CardContent>
-            </Card>
+                    <a 
+                      href="https://calendly.com/djay-raymundo/30min"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Calendar className="mr-2 h-4 w-4" />
+                      Schedule Call
+                    </a>
+                  </Button>
+                  <div className="text-center">
+                    <span className="text-sm text-muted-foreground">or</span>
+                  </div>
+                  <Button 
+                    asChild
+                    className="w-full btn-glow bg-gradient-primary hover:opacity-90 text-primary-foreground font-semibold mt-4"
+                  >
+                    <a href="mailto:djay.raymundo@gmail.com?subject=Automation Inquiry&body=Hi DJ,%0D%0A%0D%0AI'm interested in discussing automation solutions for my business.%0D%0A%0D%0APlease tell me more about your services.%0D%0A%0D%0AThank you!">
+                      <Mail className="mr-2 h-4 w-4" />
+                      Send Message
+                    </a>
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-card/50 border-border/50 shadow-card">
+                <CardHeader>
+                  <CardTitle className="text-xl font-bold text-primary">
+                    Professional Profiles
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {professionalProfiles.map((profile, index) => (
+                      <div key={index} className="flex items-center justify-between p-4 rounded-lg bg-background/50 border border-border/50">
+                        <div>
+                          <h4 className="font-semibold text-foreground">{profile.name}</h4>
+                          <p className="text-sm text-muted-foreground">{profile.description}</p>
+                        </div>
+                        <Button
+                          asChild
+                          variant="secondary"
+                          size="sm"
+                          className="bg-muted hover:bg-muted/80 text-foreground border border-border"
+                        >
+                          <a 
+                            href={profile.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <ExternalLink className="h-4 w-4" />
+                          </a>
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </div>
       </div>
