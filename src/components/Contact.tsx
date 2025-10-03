@@ -57,10 +57,12 @@ const Contact = () => {
           </div>
 
           <div className="grid lg:grid-cols-2 gap-12">
-            {/* Contact Info */}
+            {/* Connect with Me - Unified Section */}
             <div className="fade-in">
-              <h3 className="text-2xl font-bold text-foreground mb-8">Get In Touch</h3>
-              <div className="space-y-6">
+              <h3 className="text-2xl font-bold text-foreground mb-8">Connect with Me</h3>
+              
+              {/* Contact Info */}
+              <div className="space-y-6 mb-12">
                 {contactInfo.map((info, index) => (
                   <div key={index} className="flex items-center gap-4">
                     <div className="text-primary">
@@ -85,7 +87,37 @@ const Contact = () => {
                 ))}
               </div>
 
-              <div className="mt-12">
+              {/* Professional Profiles */}
+              <div className="mb-12">
+                <h4 className="font-semibold text-foreground mb-4">Find Me On</h4>
+                <div className="space-y-3">
+                  {professionalProfiles.map((profile, index) => (
+                    <div key={index} className="flex items-center justify-between p-4 rounded-lg bg-background/50 border border-border/50">
+                      <div>
+                        <h5 className="font-semibold text-foreground">{profile.name}</h5>
+                        <p className="text-sm text-muted-foreground">{profile.description}</p>
+                      </div>
+                      <Button
+                        asChild
+                        variant="secondary"
+                        size="sm"
+                        className="bg-muted hover:bg-muted/80 text-foreground border border-border"
+                      >
+                        <a 
+                          href={profile.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                        </a>
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Why Choose Me */}
+              <div>
                 <h4 className="font-semibold text-foreground mb-4">Why Choose Me?</h4>
                 <ul className="space-y-2 text-muted-foreground">
                   <li className="flex items-start gap-2">
@@ -108,8 +140,8 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* Message Button & Professional Profiles */}
-            <div className="fade-in-up space-y-8">
+            {/* Book a Call */}
+            <div className="fade-in-up">
               <Card className="bg-card/50 border-border/50 shadow-card">
                 <CardHeader>
                   <CardTitle className="text-xl font-bold text-primary">
@@ -145,40 +177,6 @@ const Contact = () => {
                       Send Message
                     </a>
                   </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-card/50 border-border/50 shadow-card">
-                <CardHeader>
-                  <CardTitle className="text-xl font-bold text-primary">
-                    Professional Profiles
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    {professionalProfiles.map((profile, index) => (
-                      <div key={index} className="flex items-center justify-between p-4 rounded-lg bg-background/50 border border-border/50">
-                        <div>
-                          <h4 className="font-semibold text-foreground">{profile.name}</h4>
-                          <p className="text-sm text-muted-foreground">{profile.description}</p>
-                        </div>
-                        <Button
-                          asChild
-                          variant="secondary"
-                          size="sm"
-                          className="bg-muted hover:bg-muted/80 text-foreground border border-border"
-                        >
-                          <a 
-                            href={profile.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <ExternalLink className="h-4 w-4" />
-                          </a>
-                        </Button>
-                      </div>
-                    ))}
-                  </div>
                 </CardContent>
               </Card>
             </div>
