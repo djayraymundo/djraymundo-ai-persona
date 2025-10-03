@@ -56,29 +56,7 @@ const Contact = () => {
             </p>
           </div>
 
-          <div className="max-w-2xl mx-auto mb-12 fade-in">
-            <h3 className="text-2xl font-bold text-foreground text-center mb-6">Why Choose Me?</h3>
-            <ul className="space-y-3 text-muted-foreground">
-              <li className="flex items-start gap-2">
-                <span className="text-primary mt-1">•</span>
-                <span>Extensive automation expertise</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary mt-1">•</span>
-                <span>Proven track record with successful automation projects</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary mt-1">•</span>
-                <span>24/7 support and maintenance</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary mt-1">•</span>
-                <span>Custom solutions tailored to your needs</span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto fade-in-up">
+          <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto fade-in-up mb-12">
               <Card className="bg-card/50 border-border/50 shadow-card">
                 <CardHeader>
                   <CardTitle className="text-xl font-bold text-primary">
@@ -150,6 +128,28 @@ const Contact = () => {
                   </Button>
                 </CardContent>
               </Card>
+          </div>
+
+          <div className="max-w-2xl mx-auto mt-12 fade-in">
+            <h3 className="text-2xl font-bold text-foreground text-center mb-6">Why Choose Me?</h3>
+            <ul className="space-y-3 text-muted-foreground">
+              <li className="flex items-start gap-2">
+                <span className="text-primary mt-1">•</span>
+                <span>Extensive automation expertise</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-primary mt-1">•</span>
+                <span>Proven track record with successful automation projects</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-primary mt-1">•</span>
+                <span>24/7 support and maintenance</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-primary mt-1">•</span>
+                <span>Custom solutions tailored to your needs</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
