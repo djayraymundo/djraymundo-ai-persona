@@ -14,7 +14,7 @@ const CursorFollower = () => {
 
   return (
     <div
-      className="fixed pointer-events-none z-50 transition-all duration-200 ease-out"
+      className="fixed pointer-events-none z-50 transition-all duration-700 ease-out"
       style={{
         left: `${position.x}px`,
         top: `${position.y}px`,
