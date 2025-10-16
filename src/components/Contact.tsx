@@ -1,8 +1,19 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Mail, MessageSquare, MapPin, Linkedin, ExternalLink, Calendar } from "lucide-react";
+import { useEffect } from "react";
 
 const Contact = () => {
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = 'https://assets.calendly.com/assets/external/widget.js';
+    script.async = true;
+    document.body.appendChild(script);
+
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
 
   const contactInfo = [
     {
@@ -98,34 +109,11 @@ const Contact = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground mb-6">
-                    Schedule a 30-minute consultation to discuss your automation needs and explore how I can help streamline your business processes.
-                  </p>
-                  <Button 
-                    asChild
-                    className="w-full btn-glow bg-gradient-primary hover:opacity-90 text-primary-foreground font-semibold mb-4"
-                  >
-                    <a 
-                      href="https://calendly.com/djay-raymundo/30min"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Calendar className="mr-2 h-4 w-4" />
-                      Schedule Call
-                    </a>
-                  </Button>
-                  <div className="text-center">
-                    <span className="text-sm text-muted-foreground">or</span>
-                  </div>
-                  <Button 
-                    asChild
-                    className="w-full btn-glow bg-gradient-primary hover:opacity-90 text-primary-foreground font-semibold mt-4"
-                  >
-                    <a href="mailto:djay.raymundo@gmail.com?subject=Automation Inquiry&body=Hi DJ,%0D%0A%0D%0AI'm interested in discussing automation solutions for my business.%0D%0A%0D%0APlease tell me more about your services.%0D%0A%0D%0AThank you!">
-                      <Mail className="mr-2 h-4 w-4" />
-                      Send Message
-                    </a>
-                  </Button>
+                  <div 
+                    className="calendly-inline-widget" 
+                    data-url="https://calendly.com/djay-raymundo/30min"
+                    style={{ minWidth: '320px', height: '700px' }}
+                  />
                 </CardContent>
               </Card>
           </div>
