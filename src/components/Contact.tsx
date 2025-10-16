@@ -1,8 +1,34 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Mail, MessageSquare, MapPin, Linkedin, ExternalLink, Calendar } from "lucide-react";
+import { useEffect } from "react";
 
 const Contact = () => {
+  useEffect(() => {
+    // Load Calendly CSS
+    const link = document.createElement('link');
+    link.href = 'https://assets.calendly.com/assets/external/widget.css';
+    link.rel = 'stylesheet';
+    document.head.appendChild(link);
+
+    // Load Calendly JS
+    const script = document.createElement('script');
+    script.src = 'https://assets.calendly.com/assets/external/widget.js';
+    script.async = true;
+    document.body.appendChild(script);
+
+    return () => {
+      document.head.removeChild(link);
+      document.body.removeChild(script);
+    };
+  }, []);
+
+  const handleScheduleClick = () => {
+    if ((window as any).Calendly) {
+      (window as any).Calendly.initPopupWidget({ url: 'https://calendly.com/djay-raymundo/30min' });
+    }
+    return false;
+  };
 
   const contactInfo = [
     {
@@ -102,17 +128,11 @@ const Contact = () => {
                     Schedule a 30-minute consultation to discuss your automation needs and explore how I can help streamline your business processes.
                   </p>
                   <Button 
-                    asChild
+                    onClick={handleScheduleClick}
                     className="w-full btn-glow bg-gradient-primary hover:opacity-90 text-primary-foreground font-semibold mb-4"
                   >
-                    <a 
-                      href="https://calendly.com/djay-raymundo/30min"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Calendar className="mr-2 h-4 w-4" />
-                      Schedule Call
-                    </a>
+                    <Calendar className="mr-2 h-4 w-4" />
+                    Schedule Call
                   </Button>
                   <div className="text-center">
                     <span className="text-sm text-muted-foreground">or</span>
