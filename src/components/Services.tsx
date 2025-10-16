@@ -15,7 +15,7 @@ const Services = () => {
     },
     {
       icon: <Globe className="h-8 w-8" />,
-      title: "WordPress Setup",
+      title: "Website Setup",
       description: "Build and configure professional websites with seamless integrations and automated workflows."
     },
     {
