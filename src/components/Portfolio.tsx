@@ -8,7 +8,6 @@ import zapierCover from "@/assets/zapier-cover-minimal.jpg";
 import makeCover from "@/assets/make-cover-minimal.jpg";
 import ghlCover from "@/assets/ghl-cover-minimal.jpg";
 import n8nCover from "@/assets/n8n-cover-minimal.jpg";
-import operisWebsite from "@/assets/operis-va-website.png";
 
 const Portfolio = () => {
   const zapierImages = [
@@ -39,17 +38,7 @@ const Portfolio = () => {
     "/lovable-uploads/n8n-leads-triage.png"
   ];
 
-  const websiteImages = [
-    operisWebsite
-  ];
-
   const projects = [
-    {
-      title: "Website Projects",
-      description: "Custom websites designed and built for businesses, featuring modern design, responsive layouts, and seamless user experiences.",
-      images: websiteImages,
-      coverImage: operisWebsite
-    },
     {
       title: "Zapier Projects",
       description: "Advanced automation workflows using Zapier to connect apps and streamline business processes.",
