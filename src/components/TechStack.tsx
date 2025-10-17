@@ -1,16 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card";
 
 // Import the specific software icons
-import shopifyIcon from "@/assets/icons/shopify.png";
-import n8nIcon from "@/assets/icons/n8n.png";
+import activecampaignIcon from "@/assets/icons/activecampaign.png";
 import chatgptIcon from "@/assets/icons/chatgpt.png";
-import zapierIcon from "@/assets/icons/zapier.png";
-import gohighlevelIcon from "@/assets/icons/gohighlevel.png";
-import perplexityIcon from "@/assets/icons/perplexity.png";
-import claudeIcon from "@/assets/icons/claude.png";
-import geminiIcon from "@/assets/icons/gemini.png";
-import mondayIcon from "@/assets/icons/monday.png";
-import assistableIcon from "@/assets/icons/assistable.png";
 
 interface SoftwareTool {
   name: string;
@@ -19,16 +11,8 @@ interface SoftwareTool {
 }
 
 const softwareTools: SoftwareTool[] = [
-  { name: "Shopify", icon: shopifyIcon, category: "E-commerce" },
-  { name: "n8n", icon: n8nIcon, category: "Automation" },
+  { name: "ActiveCampaign", icon: activecampaignIcon, category: "Marketing" },
   { name: "ChatGPT", icon: chatgptIcon, category: "AI" },
-  { name: "Zapier", icon: zapierIcon, category: "Automation" },
-  { name: "GoHighLevel", icon: gohighlevelIcon, category: "CRM" },
-  { name: "Perplexity", icon: perplexityIcon, category: "AI" },
-  { name: "Claude", icon: claudeIcon, category: "AI" },
-  { name: "Gemini", icon: geminiIcon, category: "AI" },
-  { name: "Monday.com", icon: mondayIcon, category: "Project Management" },
-  { name: "Assistable.ai", icon: assistableIcon, category: "AI" },
 ];
 
 const TechStack = () => {
