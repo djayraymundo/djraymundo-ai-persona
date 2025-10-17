@@ -2,12 +2,16 @@ import { Card, CardContent } from "@/components/ui/card";
 
 // Import the specific software icons
 import activecampaignIcon from "@/assets/icons/activecampaign.png";
+import airtableIcon from "@/assets/icons/airtable.png";
 import chatgptIcon from "@/assets/icons/chatgpt.png";
 import copilotStudioIcon from "@/assets/icons/copilot-studio.jpg";
+import gohighlevelIcon from "@/assets/icons/gohighlevel.jpg";
 import hubspotIcon from "@/assets/icons/hubspot.png";
+import makeIcon from "@/assets/icons/make.png";
 import mondayIcon from "@/assets/icons/monday.png";
 import shopifyIcon from "@/assets/icons/shopify.png";
 import wordpressIcon from "@/assets/icons/wordpress.png";
+import zapierIcon from "@/assets/icons/zapier.png";
 
 interface SoftwareTool {
   name: string;
@@ -17,12 +21,16 @@ interface SoftwareTool {
 
 const softwareTools: SoftwareTool[] = [
   { name: "ActiveCampaign", icon: activecampaignIcon, category: "Marketing" },
+  { name: "Airtable", icon: airtableIcon, category: "Database" },
   { name: "ChatGPT", icon: chatgptIcon, category: "AI" },
   { name: "Copilot Studio", icon: copilotStudioIcon, category: "AI" },
+  { name: "GoHighLevel", icon: gohighlevelIcon, category: "CRM" },
   { name: "HubSpot", icon: hubspotIcon, category: "CRM" },
+  { name: "Make", icon: makeIcon, category: "Automation" },
   { name: "Monday.com", icon: mondayIcon, category: "Project Management" },
   { name: "Shopify", icon: shopifyIcon, category: "E-commerce" },
   { name: "WordPress", icon: wordpressIcon, category: "CMS" },
+  { name: "Zapier", icon: zapierIcon, category: "Automation" },
 ];
 
 const TechStack = () => {
