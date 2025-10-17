@@ -3,13 +3,18 @@ import { Card, CardContent } from "@/components/ui/card";
 // Import the specific software icons
 import activecampaignIcon from "@/assets/icons/activecampaign.png";
 import airtableIcon from "@/assets/icons/airtable.png";
+import asanaIcon from "@/assets/icons/asana.png";
 import chatgptIcon from "@/assets/icons/chatgpt.png";
+import clickupIcon from "@/assets/icons/clickup.png";
 import copilotStudioIcon from "@/assets/icons/copilot-studio.jpg";
 import gohighlevelIcon from "@/assets/icons/gohighlevel.jpg";
 import hubspotIcon from "@/assets/icons/hubspot.png";
 import makeIcon from "@/assets/icons/make.png";
 import mondayIcon from "@/assets/icons/monday.png";
+import n8nIcon from "@/assets/icons/n8n.png";
+import notionIcon from "@/assets/icons/notion.png";
 import shopifyIcon from "@/assets/icons/shopify.png";
+import slackIcon from "@/assets/icons/slack.png";
 import wordpressIcon from "@/assets/icons/wordpress.png";
 import zapierIcon from "@/assets/icons/zapier.png";
 
@@ -22,13 +27,18 @@ interface SoftwareTool {
 const softwareTools: SoftwareTool[] = [
   { name: "ActiveCampaign", icon: activecampaignIcon, category: "Marketing" },
   { name: "Airtable", icon: airtableIcon, category: "Database" },
+  { name: "Asana", icon: asanaIcon, category: "Project Management" },
   { name: "ChatGPT", icon: chatgptIcon, category: "AI" },
+  { name: "ClickUp", icon: clickupIcon, category: "Project Management" },
   { name: "Copilot Studio", icon: copilotStudioIcon, category: "AI" },
   { name: "GoHighLevel", icon: gohighlevelIcon, category: "CRM" },
   { name: "HubSpot", icon: hubspotIcon, category: "CRM" },
   { name: "Make", icon: makeIcon, category: "Automation" },
   { name: "Monday.com", icon: mondayIcon, category: "Project Management" },
+  { name: "n8n", icon: n8nIcon, category: "Automation" },
+  { name: "Notion", icon: notionIcon, category: "Productivity" },
   { name: "Shopify", icon: shopifyIcon, category: "E-commerce" },
+  { name: "Slack", icon: slackIcon, category: "Communication" },
   { name: "WordPress", icon: wordpressIcon, category: "CMS" },
   { name: "Zapier", icon: zapierIcon, category: "Automation" },
 ];
