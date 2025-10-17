@@ -208,4 +208,22 @@ All colors MUST be HSL.
       transform: translateX(-50%);
     }
   }
+
+  /* Smooth scroll animation for tech icons */
+  .animate-scroll {
+    animation: scroll 30s linear infinite;
+  }
+
+  @keyframes scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-scroll:hover {
+    animation-play-state: paused;
+  }
 }

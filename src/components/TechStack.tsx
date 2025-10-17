@@ -53,19 +53,19 @@ const TechStack = () => {
           </h2>
         </div>
 
-        <div className="relative overflow-hidden">
-          <div className="flex animate-marquee space-x-12">
+        <div className="relative overflow-hidden py-8">
+          <div className="flex gap-12 animate-scroll">
             {/* First set of tools */}
             {softwareTools.map((tool) => (
               <div
                 key={`first-${tool.name}`}
-                className="flex-shrink-0 group"
+                className="flex-shrink-0"
               >
-                <div className="flex items-center justify-center w-20 h-20 p-3 rounded-lg hover:scale-110 transition-all duration-300">
+                <div className="flex items-center justify-center w-20 h-20 p-3 rounded-lg hover:scale-110 transition-transform duration-300">
                   <img
                     src={tool.icon}
                     alt={`${tool.name} logo`}
-                    className="w-14 h-14 object-contain"
+                    className="w-full h-full object-contain"
                   />
                 </div>
               </div>
@@ -74,13 +74,13 @@ const TechStack = () => {
             {softwareTools.map((tool) => (
               <div
                 key={`second-${tool.name}`}
-                className="flex-shrink-0 group"
+                className="flex-shrink-0"
               >
-                <div className="flex items-center justify-center w-20 h-20 p-3 rounded-lg hover:scale-110 transition-all duration-300">
+                <div className="flex items-center justify-center w-20 h-20 p-3 rounded-lg hover:scale-110 transition-transform duration-300">
                   <img
                     src={tool.icon}
                     alt={`${tool.name} logo`}
-                    className="w-14 h-14 object-contain"
+                    className="w-full h-full object-contain"
                   />
                 </div>
               </div>
