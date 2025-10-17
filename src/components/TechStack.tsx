@@ -3,6 +3,11 @@ import { Card, CardContent } from "@/components/ui/card";
 // Import the specific software icons
 import activecampaignIcon from "@/assets/icons/activecampaign.png";
 import chatgptIcon from "@/assets/icons/chatgpt.png";
+import copilotStudioIcon from "@/assets/icons/copilot-studio.jpg";
+import hubspotIcon from "@/assets/icons/hubspot.png";
+import mondayIcon from "@/assets/icons/monday.png";
+import shopifyIcon from "@/assets/icons/shopify.png";
+import wordpressIcon from "@/assets/icons/wordpress.png";
 
 interface SoftwareTool {
   name: string;
@@ -13,6 +18,11 @@ interface SoftwareTool {
 const softwareTools: SoftwareTool[] = [
   { name: "ActiveCampaign", icon: activecampaignIcon, category: "Marketing" },
   { name: "ChatGPT", icon: chatgptIcon, category: "AI" },
+  { name: "Copilot Studio", icon: copilotStudioIcon, category: "AI" },
+  { name: "HubSpot", icon: hubspotIcon, category: "CRM" },
+  { name: "Monday.com", icon: mondayIcon, category: "Project Management" },
+  { name: "Shopify", icon: shopifyIcon, category: "E-commerce" },
+  { name: "WordPress", icon: wordpressIcon, category: "CMS" },
 ];
 
 const TechStack = () => {
