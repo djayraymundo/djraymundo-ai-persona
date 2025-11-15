@@ -65,6 +65,16 @@ const Portfolio = () => {
     }
   ];
 
+  const websiteProjects = [
+    {
+      title: "Operis VA - Virtual Assistant Platform",
+      description: "A comprehensive virtual assistant platform providing professional business support services.",
+      link: "https://operis-va.onrender.com",
+      status: "Ongoing",
+      technologies: ["React", "Node.js", "Modern UI/UX"]
+    }
+  ];
+
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
   const [fullSizeImage, setFullSizeImage] = useState<string | null>(null);
 
@@ -81,7 +91,12 @@ const Portfolio = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          {/* Automation Projects */}
+          <div className="mb-16">
+            <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-8 fade-in">
+              Automation Projects
+            </h3>
+            <div className="grid md:grid-cols-2 gap-8">
             {projects.map((project, index) => (
               <Dialog key={index}>
                 <DialogTrigger asChild>
@@ -141,6 +156,54 @@ const Portfolio = () => {
                 </DialogContent>
               </Dialog>
             ))}
+            </div>
+          </div>
+
+          {/* Website Projects */}
+          <div>
+            <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-8 fade-in">
+              Website Projects
+            </h3>
+            <div className="grid md:grid-cols-2 gap-8">
+              {websiteProjects.map((project, index) => (
+                <Card 
+                  key={index}
+                  className="bg-card/50 border-border/50 shadow-card hover:shadow-glow transition-all duration-300 group hover:-translate-y-2 fade-in-up"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <CardTitle className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                        {project.title}
+                      </CardTitle>
+                      <Badge variant="secondary" className="ml-2">
+                        {project.status}
+                      </Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-muted-foreground">
+                      {project.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.technologies.map((tech, techIndex) => (
+                        <Badge key={techIndex} variant="outline">
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+                    <Button 
+                      variant="default" 
+                      className="w-full group/btn"
+                      onClick={() => window.open(project.link, '_blank')}
+                    >
+                      <span>Visit Website</span>
+                      <ExternalLink className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
         </div>
       </div>
