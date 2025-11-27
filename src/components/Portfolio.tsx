@@ -29,7 +29,13 @@ const Portfolio = () => {
   const ghlImages = [
     "/lovable-uploads/25b50c4d-1af6-44a6-a7ee-f02c0d3ab2b9.png",
     "/lovable-uploads/94ff5f08-e9f6-426f-9a36-05f29dea621e.png",
-    "/lovable-uploads/ghl-soultree-scoreapp.png"
+    "/lovable-uploads/ghl-soultree-scoreapp.png",
+    "/lovable-uploads/ghl-client-update-report.png",
+    "/lovable-uploads/ghl-admin-finance.png",
+    "/lovable-uploads/ghl-internal-ops.png",
+    "/lovable-uploads/ghl-onboarding.png",
+    "/lovable-uploads/ghl-lead-management.png",
+    "/lovable-uploads/ghl-social-media-automation.png"
   ];
 
   const n8nImages = [
