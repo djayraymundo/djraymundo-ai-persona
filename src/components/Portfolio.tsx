@@ -16,7 +16,8 @@ const Portfolio = () => {
     "/lovable-uploads/0cf05bc5-445b-4da8-82cf-42cb1cce4d7d.png",
     "/lovable-uploads/11d71295-51a5-4826-8ac9-348b6af698ad.png",
     "/lovable-uploads/8e291c3d-b37b-4ccc-bb70-d4900f935609.png",
-    "/lovable-uploads/f1678835-ff86-4b8c-83ff-7094fad79af1.png"
+    "/lovable-uploads/f1678835-ff86-4b8c-83ff-7094fad79af1.png",
+    "/lovable-uploads/zapier-soultree-scoreapp.png"
   ];
 
   const makeImages = [
