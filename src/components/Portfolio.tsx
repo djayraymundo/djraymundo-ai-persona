@@ -28,7 +28,8 @@ const Portfolio = () => {
 
   const ghlImages = [
     "/lovable-uploads/25b50c4d-1af6-44a6-a7ee-f02c0d3ab2b9.png",
-    "/lovable-uploads/94ff5f08-e9f6-426f-9a36-05f29dea621e.png"
+    "/lovable-uploads/94ff5f08-e9f6-426f-9a36-05f29dea621e.png",
+    "/lovable-uploads/ghl-soultree-scoreapp.png"
   ];
 
   const n8nImages = [
