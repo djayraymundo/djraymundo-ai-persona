@@ -1,95 +1,89 @@
-import { Card, CardContent } from "@/components/ui/card";
+import n8n from "@/assets/icons/n8n.png";
+import zapier from "@/assets/icons/zapier.png";
+import make from "@/assets/icons/make.png";
+import webhooks from "@/assets/icons/webhooks.png";
+import gohighlevel from "@/assets/icons/gohighlevel.png";
+import hubspot from "@/assets/icons/hubspot.png";
+import activecampaign from "@/assets/icons/activecampaign.png";
+import chatgpt from "@/assets/icons/chatgpt.png";
+import claude from "@/assets/icons/claude.png";
+import gemini from "@/assets/icons/gemini.png";
+import copilot from "@/assets/icons/copilot-studio.jpg";
+import airtable from "@/assets/icons/airtable.png";
+import googleWorkspace from "@/assets/icons/google-workspace.png";
+import notion from "@/assets/icons/notion.png";
+import slack from "@/assets/icons/slack.png";
+import clickup from "@/assets/icons/clickup.png";
+import asana from "@/assets/icons/asana.png";
+import monday from "@/assets/icons/monday.png";
+import wordpress from "@/assets/icons/wordpress.png";
+import shopify from "@/assets/icons/shopify.png";
+import SectionHeader from "./SectionHeader";
 
-// Import the specific software icons
-import activecampaignIcon from "@/assets/icons/activecampaign.png";
-import airtableIcon from "@/assets/icons/airtable.png";
-import asanaIcon from "@/assets/icons/asana.png";
-import chatgptIcon from "@/assets/icons/chatgpt.png";
-import clickupIcon from "@/assets/icons/clickup.png";
-import copilotStudioIcon from "@/assets/icons/copilot-studio.jpg";
-import gohighlevelIcon from "@/assets/icons/gohighlevel.jpg";
-import hubspotIcon from "@/assets/icons/hubspot.png";
-import makeIcon from "@/assets/icons/make.png";
-import mondayIcon from "@/assets/icons/monday.png";
-import n8nIcon from "@/assets/icons/n8n.png";
-import notionIcon from "@/assets/icons/notion.png";
-import shopifyIcon from "@/assets/icons/shopify.png";
-import slackIcon from "@/assets/icons/slack.png";
-import wordpressIcon from "@/assets/icons/wordpress.png";
-import zapierIcon from "@/assets/icons/zapier.png";
-
-interface SoftwareTool {
-  name: string;
-  icon: string;
-  category: string;
-}
-
-const softwareTools: SoftwareTool[] = [
-  { name: "ActiveCampaign", icon: activecampaignIcon, category: "Marketing" },
-  { name: "Airtable", icon: airtableIcon, category: "Database" },
-  { name: "Asana", icon: asanaIcon, category: "Project Management" },
-  { name: "ChatGPT", icon: chatgptIcon, category: "AI" },
-  { name: "ClickUp", icon: clickupIcon, category: "Project Management" },
-  { name: "Copilot Studio", icon: copilotStudioIcon, category: "AI" },
-  { name: "GoHighLevel", icon: gohighlevelIcon, category: "CRM" },
-  { name: "HubSpot", icon: hubspotIcon, category: "CRM" },
-  { name: "Make", icon: makeIcon, category: "Automation" },
-  { name: "Monday.com", icon: mondayIcon, category: "Project Management" },
-  { name: "n8n", icon: n8nIcon, category: "Automation" },
-  { name: "Notion", icon: notionIcon, category: "Productivity" },
-  { name: "Shopify", icon: shopifyIcon, category: "E-commerce" },
-  { name: "Slack", icon: slackIcon, category: "Communication" },
-  { name: "WordPress", icon: wordpressIcon, category: "CMS" },
-  { name: "Zapier", icon: zapierIcon, category: "Automation" },
+const groups = [
+  {
+    name: "Automation",
+    tools: [
+      ["n8n", n8n],
+      ["Zapier", zapier],
+      ["Make", make],
+      ["APIs & webhooks", webhooks],
+    ],
+  },
+  {
+    name: "CRM",
+    tools: [
+      ["GoHighLevel", gohighlevel],
+      ["HubSpot", hubspot],
+      ["ActiveCampaign", activecampaign],
+    ],
+  },
+  {
+    name: "AI",
+    tools: [
+      ["ChatGPT", chatgpt],
+      ["Claude", claude],
+      ["Gemini", gemini],
+      ["Copilot Studio", copilot],
+    ],
+  },
+  {
+    name: "Data, ops & web",
+    tools: [
+      ["Airtable", airtable],
+      ["Google Workspace", googleWorkspace],
+      ["Notion", notion],
+      ["Slack", slack],
+      ["ClickUp", clickup],
+      ["Asana", asana],
+      ["Monday.com", monday],
+      ["WordPress", wordpress],
+      ["Shopify", shopify],
+    ],
+  },
 ];
 
-const TechStack = () => {
-  return (
-    <section id="techstack" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto text-center mb-12">
-          <h2 className="font-display font-bold text-4xl text-foreground mb-4">
-            Tools & Technologies
-          </h2>
-        </div>
-
-        <div className="relative overflow-hidden py-8">
-          <div className="flex gap-12 animate-scroll">
-            {/* First set of tools */}
-            {softwareTools.map((tool) => (
-              <div
-                key={`first-${tool.name}`}
-                className="flex-shrink-0"
-              >
-                <div className="flex items-center justify-center w-20 h-20 p-3 rounded-lg hover:scale-110 transition-transform duration-300">
-                  <img
-                    src={tool.icon}
-                    alt={`${tool.name} logo`}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-              </div>
-            ))}
-            {/* Duplicate set for seamless loop */}
-            {softwareTools.map((tool) => (
-              <div
-                key={`second-${tool.name}`}
-                className="flex-shrink-0"
-              >
-                <div className="flex items-center justify-center w-20 h-20 p-3 rounded-lg hover:scale-110 transition-transform duration-300">
-                  <img
-                    src={tool.icon}
-                    alt={`${tool.name} logo`}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-              </div>
-            ))}
+const TechStack = () => (
+  <section id="stack" className="border-t py-20 sm:py-28">
+    <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <SectionHeader index="04" label="Stack" title="Tools I work in" />
+      <div className="grid gap-10 sm:grid-cols-2">
+        {groups.map((g) => (
+          <div key={g.name}>
+            <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{g.name}</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {g.tools.map(([name, icon]) => (
+                <li key={name} className="flex items-center gap-2 rounded-md border bg-card py-1.5 pl-1.5 pr-3 text-sm">
+                  <img src={icon} alt="" className="h-6 w-6 rounded object-contain" loading="lazy" />
+                  {name}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default TechStack;

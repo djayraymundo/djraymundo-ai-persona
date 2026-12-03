@@ -1,67 +1,61 @@
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Download } from "lucide-react";
-import profilePhoto from "@/assets/profile-photo-new.png";
+import { CALENDLY_URL } from "@/lib/site";
 
-const Hero = () => {
-  return (
-    <section id="hero" className="min-h-screen bg-background text-foreground relative">
-      <div className="container mx-auto px-4 sm:px-6 py-20 sm:py-32 min-h-screen flex items-center">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center w-full max-w-6xl mx-auto">
-          {/* Left Side - Clean Text */}
-          <div className="space-y-8 text-center lg:text-left">
-            <div className="space-y-2">
-              <p className="text-muted-foreground text-lg uppercase tracking-wider font-medium">
-                AI Automations Specialist
-              </p>
-              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight tracking-tight text-foreground">
-                Turning clicks into flows, and flows into freedom.
-              </h1>
-            </div>
-            
-            <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl">
-              With expertise in no-code automation and CRM management, I design and deploy end-to-end solutions — from workflow automation to intelligent business process optimization.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
-              <Button 
-                asChild
-                size="lg"
-                className="bg-foreground text-background hover:bg-foreground/90 font-medium"
-              >
-                <a href="#portfolio" className="flex items-center gap-2">
-                  View Projects
-                </a>
-              </Button>
-              
-              <Button 
-                asChild
-                variant="outline"
-                size="lg"
-                className="border-muted-foreground/20 text-muted-foreground hover:bg-muted/50 font-medium"
-              >
-                <a href="#contact">
-                  Contact
-                </a>
-              </Button>
-            </div>
-          </div>
+const stats = [
+  { value: "8+ years", label: "in IT" },
+  { value: "[X]+", label: "workflows shipped" },
+  { value: "n8n · GHL · Zapier", label: "core stack" },
+];
 
-          {/* Right Side - Profile Image */}
-          <div className="relative order-first lg:order-last">
-            <div className="flex items-center justify-center">
-              <div className="relative">
-                <img 
-                  src="/lovable-uploads/c1cb04d0-73fe-4ff5-9c0a-acfbe3c3bc3f.png"
-                  alt="DJ Raymundo - AI Automations Specialist" 
-                  className="w-80 h-80 lg:w-96 lg:h-96 object-cover rounded-full shadow-glow"
-                />
-              </div>
-            </div>
-          </div>
+const Hero = () => (
+  <section id="top" className="pb-20 pt-28 sm:pb-28 sm:pt-40">
+    <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_auto] lg:gap-16">
+      <div>
+        <p className="font-mono text-xs uppercase tracking-widest text-primary">
+          Automation &amp; AI Integrations Specialist
+        </p>
+        <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+          I build the automations and AI agents that run your back office.
+        </h1>
+        <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+          I connect GoHighLevel, n8n, Zapier and the APIs behind your tools, so leads, records and payments
+          move on their own instead of by copy-paste.
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button asChild size="lg">
+            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
+              Book a 30-min call
+            </a>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <a href="#work">
+              See case studies <ArrowRight className="ml-1 h-4 w-4" />
+            </a>
+          </Button>
         </div>
+
+        <dl className="mt-12 grid max-w-xl grid-cols-2 gap-6 border-t pt-6 sm:grid-cols-3">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <dt className="sr-only">{s.label}</dt>
+              <dd className="font-mono text-sm font-medium">{s.value}</dd>
+              <dd className="text-sm text-muted-foreground">{s.label}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-    </section>
-  );
-};
+
+      <img
+        src="/photos/portrait-bw-square.png"
+        alt="DJ Raymundo"
+        width={452}
+        height={476}
+        className="order-first h-28 w-28 rounded-2xl border object-cover sm:h-36 sm:w-36 lg:order-last lg:h-80 lg:w-72"
+      />
+    </div>
+  </section>
+);
 
 export default Hero;

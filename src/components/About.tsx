@@ -1,79 +1,37 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import profileImage from "@/assets/profile-photo.jpg";
+import SectionHeader from "./SectionHeader";
 
-const About = () => {
-  const skills = [
-    "AI Automation", "No-Code Solutions", "CRM Management", "Zapier", "Make.com", 
-    "n8n", "HubSpot", "Go High Level", "WordPress", "Chatbot Development"
-  ];
+const facts = [
+  ["Background", "8+ years in IT"],
+  ["Industries", "Healthcare, wellness, home services"],
+  ["Location", "Remote, working worldwide"],
+];
 
-  return (
-    <section id="about" className="py-12 sm:py-20 bg-muted/30">
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12 sm:mb-16 fade-in">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-4">
-              About Me
-            </h2>
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto px-4">
-              Transforming businesses through intelligent automation and seamless digital workflows
-            </p>
-          </div>
-
-          <div className="max-w-4xl mx-auto">
-            {/* About Content */}
-            <div className="fade-in-up">
-              <Card className="bg-card/50 border-border/50 shadow-card">
-                <CardContent className="p-4 sm:p-6 md:p-8">
-                  <h3 className="text-2xl font-bold text-primary mb-6 text-center">
-                    Automation Specialist & Virtual Assistant
-                  </h3>
-                  
-                  <div className="space-y-4 text-foreground/90 leading-relaxed">
-                    <p>
-                      I'm an AI Automation Specialist who turns complex processes into smart, seamless systems that just work. 
-                      I thrive on finding better, faster ways to get things done, transforming bottlenecks into smooth, automated flows.
-                    </p>
-                    
-                    <p>
-                      With real-world experience in CRM platforms like HubSpot and Go High Level, and automation tools such as 
-                      Zapier, Make, and n8n, I build digital pipelines that work around the clock — faster, smarter, and with zero guesswork.
-                    </p>
-                    
-                    <p>
-                      From automating lead follow-ups to streamlining onboarding and designing multi-step workflows across multiple platforms, 
-                      I make businesses run like precision engines.
-                    </p>
-                    
-                    <p className="font-semibold text-primary">
-                      I don't just automate tasks. I create systems that think ahead, adapt instantly, and keep everything moving without missing a beat.
-                    </p>
-                  </div>
-
-                  {/* Skills */}
-                  <div className="mt-8">
-                    <h4 className="text-lg font-semibold text-foreground mb-4">Core Expertise</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {skills.map((skill, index) => (
-                        <Badge 
-                          key={index} 
-                          variant="secondary" 
-                          className="bg-primary/10 text-primary border-primary/20 hover:bg-primary/20 transition-colors"
-                        >
-                          {skill}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
+const About = () => (
+  <section id="about" className="border-t py-20 sm:py-28">
+    <div className="mx-auto grid max-w-5xl gap-12 px-4 sm:px-6 md:grid-cols-[1fr_280px]">
+      <div>
+        <SectionHeader index="05" label="About" title="Hi, I'm DJ." />
+        <div className="-mt-4 max-w-2xl space-y-4 text-lg text-muted-foreground">
+          <p>
+            I spent 8+ years in IT before moving into automation. That background shapes how I build: I map the
+            process first, test with real data, and document what I ship so it keeps working after I hand it off.
+          </p>
+          <p>
+            Most of my work connects a CRM like GoHighLevel to the rest of a business, such as clinic systems, forms,
+            chat and internal tools, with n8n or Zapier in between and AI where it actually saves time.
+          </p>
         </div>
       </div>
-    </section>
-  );
-};
+      <dl className="space-y-5 self-end border-t pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+        {facts.map(([k, v]) => (
+          <div key={k}>
+            <dt className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{k}</dt>
+            <dd className="mt-1">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+);
 
 export default About;

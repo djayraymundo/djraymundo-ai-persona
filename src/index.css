@@ -2,107 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
+/* All colors are HSL. --primary is the single accent: swap it here to change the brand color. */
 @layer base {
   :root {
-    /* Clean Professional White Theme */
     --background: 0 0% 100%;
-    --foreground: 240 10% 4%;
-
+    --foreground: 240 10% 6%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 4%;
-
+    --card-foreground: 240 10% 6%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 4%;
+    --popover-foreground: 240 10% 6%;
 
-    /* Clean black primary */
-    --primary: 240 10% 4%;
-    --primary-foreground: 0 0% 98%;
-    --primary-glow: 240 5% 25%;
+    /* Indigo #4F46E5 */
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
 
-    /* Light gray secondary */
-    --secondary: 240 4% 96%;
+    --secondary: 240 5% 96%;
     --secondary-foreground: 240 6% 10%;
-
-    /* Muted grays */
-    --muted: 240 4% 96%;
-    --muted-foreground: 240 4% 46%;
-
-    /* Subtle accent */
-    --accent: 240 4% 96%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 42%;
+    --accent: 240 5% 96%;
     --accent-foreground: 240 6% 10%;
-
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 240 6% 90%;
     --input: 240 6% 90%;
-    --ring: 240 10% 4%;
-
-    --radius: 0.5rem;
-
-    /* Clean gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(240, 10%, 4%), hsl(240, 5%, 25%));
-    --gradient-secondary: linear-gradient(135deg, hsl(240, 4%, 96%), hsl(240, 4%, 96%));
-    --gradient-hero: linear-gradient(135deg, hsl(0, 0%, 100%), hsl(240, 4%, 96%));
-    
-    /* Subtle shadows */
-    --shadow-glow: 0 2px 8px -2px hsl(240, 10%, 4% / 0.1);
-    --shadow-card: 0 1px 3px 0 hsl(240, 10%, 4% / 0.1), 0 1px 2px -1px hsl(240, 10%, 4% / 0.1);
-    
-    /* Smooth animations */
-    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-
-    --sidebar-background: 0 0% 9%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 0 0% 98%;
-    --sidebar-primary-foreground: 0 0% 7%;
-    --sidebar-accent: 0 0% 14%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 0 0% 14%;
-    --sidebar-ring: 0 0% 83%;
+    --ring: 243 75% 59%;
+    --radius: 0.625rem;
   }
 
   .dark {
-    --background: 240 10% 4%;
-    --foreground: 0 0% 98%;
+    --background: 240 10% 5%;
+    --foreground: 0 0% 96%;
+    --card: 240 8% 8%;
+    --card-foreground: 0 0% 96%;
+    --popover: 240 8% 8%;
+    --popover-foreground: 0 0% 96%;
 
-    --card: 240 10% 4%;
-    --card-foreground: 0 0% 98%;
+    /* Lighter indigo #818CF8 for contrast on dark */
+    --primary: 234 89% 74%;
+    --primary-foreground: 240 10% 5%;
 
-    --popover: 240 10% 4%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 10% 4%;
-
-    --secondary: 240 4% 16%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 240 4% 16%;
+    --secondary: 240 5% 14%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 240 5% 14%;
     --muted-foreground: 240 5% 65%;
+    --accent: 240 5% 14%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 98%;
 
-    --accent: 240 4% 16%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 85% 97%;
-
-    --border: 240 4% 16%;
-    --input: 240 4% 16%;
-    --ring: 0 0% 98%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 240 5% 17%;
+    --input: 240 5% 17%;
+    --ring: 234 89% 74%;
   }
 }
 
@@ -111,119 +63,19 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
-  }
-
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
   }
 
-  ::-webkit-scrollbar-track {
-    @apply bg-background;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    @apply bg-primary/30 rounded-full;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-primary/50;
-  }
-}
-
-@layer components {
-  /* Glow effect for buttons */
-  .btn-glow {
-    transition: var(--transition-smooth);
-  }
-
-  .btn-glow:hover {
-    box-shadow: var(--shadow-glow);
-  }
-
-  /* Animated gradient background */
-  .bg-gradient-animated {
-    background: linear-gradient(-45deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--accent)), hsl(var(--primary-glow)));
-    background-size: 400% 400%;
-    animation: gradient 8s ease infinite;
-  }
-
-  @keyframes gradient {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-
-  /* Float animation */
-  .float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-  }
-
-  /* Fade in animations */
-  .fade-in {
-    animation: fadeIn 0.8s ease-out forwards;
-  }
-
-  .fade-in-up {
-    animation: fadeInUp 0.8s ease-out forwards;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @keyframes fadeInUp {
-    from { 
-      opacity: 0;
-      transform: translateY(30px);
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
     }
-    to { 
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Marquee animation */
-  .animate-marquee {
-    animation: marquee 15s linear infinite;
-  }
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  /* Smooth scroll animation for tech icons */
-  .animate-scroll {
-    animation: scroll 30s linear infinite;
-  }
-
-  @keyframes scroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  .animate-scroll:hover {
-    animation-play-state: paused;
   }
 }
