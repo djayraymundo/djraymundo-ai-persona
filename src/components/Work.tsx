@@ -11,7 +11,7 @@ const caseStudies = [
       "Staff re-entered new patients and payments from GoHighLevel into AthenaHealth by hand.",
     build:
       "n8n workflows that take new patients and payments from GoHighLevel, create the patient record and record the payment in AthenaHealth through its API.",
-    result: "[X hours saved/week] · [X patients synced/month]",
+    result: "Patients and payments now sync automatically, with no manual entry between systems.",
     tags: ["n8n", "GoHighLevel", "AthenaHealth API"],
   },
   {
@@ -20,7 +20,7 @@ const caseStudies = [
     problem: "Several clients' workflows ran on Zapier and needed to move to n8n without breaking anything live.",
     build:
       "Rebuilt each client's Zaps as n8n workflows, tested them against live data, and switched clients over one at a time.",
-    result: "[X workflows migrated] · [$X/month saved]",
+    result: "Client workflows moved to self-hosted n8n, removing per-task Zapier costs.",
     tags: ["Zapier", "n8n"],
   },
   {
@@ -29,7 +29,7 @@ const caseStudies = [
     problem: "The same patient questions came in all day across both locations.",
     build:
       "An n8n AI agent that answers patient questions for both locations, using each location's own details.",
-    result: "[X conversations handled/month] · [X hours saved/week]",
+    result: "Answers common patient questions for two clinic locations, around the clock.",
     tags: ["n8n", "AI agent", "Gemini"],
   },
   {
@@ -38,15 +38,16 @@ const caseStudies = [
     problem: "Estimate requests came in through Typeform, outside the CRM.",
     build:
       "A custom GoHighLevel estimate form that replaced Typeform, plus a workflow that routes each new lead as soon as it is submitted.",
-    result: "[X% faster lead response] · [$X/year Typeform cost removed]",
+    result: "Leads go straight into the GHL pipeline, and the Typeform subscription is no longer needed.",
     tags: ["GoHighLevel", "Workflows"],
   },
   {
     client: "Internal tool",
-    title: "Area code lookup Chrome extension",
-    problem: "Looking up where a phone number's area code is located meant leaving the page.",
-    build: "A Chrome extension that looks up an area code's location from the browser.",
-    result: "[X lookups/day] · [used by X teammates]",
+    title: "Area code lookup Chrome extension (coverage update)",
+    problem: "The team's area code lookup extension returned no result for some US area codes.",
+    build:
+      "Updated the extension so every US area code returns a result, mapping missing codes to the geographically closest covered code, and shipped the update through the Chrome Web Store.",
+    result: "Teammates get a location for any US area code instead of hitting blank results.",
     tags: ["Chrome extension", "JavaScript"],
   },
 ];

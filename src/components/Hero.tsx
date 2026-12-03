@@ -4,7 +4,6 @@ import { CALENDLY_URL } from "@/lib/site";
 
 const stats = [
   { value: "8+ years", label: "in IT" },
-  { value: "[X]+", label: "workflows shipped" },
   { value: "n8n · GHL · Zapier", label: "core stack" },
 ];
 
@@ -36,7 +35,7 @@ const Hero = () => (
           </Button>
         </div>
 
-        <dl className="mt-12 grid max-w-xl grid-cols-2 gap-6 border-t pt-6 sm:grid-cols-3">
+        <dl className="mt-12 grid max-w-xl grid-cols-2 gap-6 border-t pt-6">
           {stats.map((s) => (
             <div key={s.label}>
               <dt className="sr-only">{s.label}</dt>
