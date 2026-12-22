@@ -42,8 +42,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "Consolas", "monospace"],
+        sans: ["Overpass", "system-ui", "sans-serif"],
+        mono: ["Overpass Mono", "ui-monospace", "Consolas", "monospace"],
       },
       borderRadius: {
         lg: "var(--radius)",

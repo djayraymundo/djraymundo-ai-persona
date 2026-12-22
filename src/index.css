@@ -2,59 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
-/* All colors are HSL. --primary is the single accent: swap it here to change the brand color. */
+/* Schematic world: drafting paper, ink linework, one red-ink markup accent. All colors are HSL. */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 6%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 6%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 6%;
+    --background: 60 23% 97%; /* paper #FAFAF7 */
+    --foreground: 150 10% 8%; /* ink #131715 */
+    --card: 60 23% 97%;
+    --card-foreground: 150 10% 8%;
+    --popover: 60 23% 97%;
+    --popover-foreground: 150 10% 8%;
 
-    /* Indigo #4F46E5 */
-    --primary: 243 75% 59%;
-    --primary-foreground: 0 0% 100%;
+    /* Primary actions are ink; --signal is the red-ink markup accent */
+    --primary: 150 10% 8%;
+    --primary-foreground: 60 23% 97%;
+    --signal: 8 75% 41%; /* #B8301A */
+    --grid: 84 10% 91%;
 
-    --secondary: 240 5% 96%;
-    --secondary-foreground: 240 6% 10%;
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 42%;
-    --accent: 240 5% 96%;
-    --accent-foreground: 240 6% 10%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --secondary: 90 12% 93%;
+    --secondary-foreground: 150 10% 8%;
+    --muted: 90 12% 93%;
+    --muted-foreground: 150 5% 31%;
+    --accent: 90 12% 93%;
+    --accent-foreground: 150 10% 8%;
+    --destructive: 8 75% 41%;
+    --destructive-foreground: 60 23% 97%;
 
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
-    --ring: 243 75% 59%;
-    --radius: 0.625rem;
+    --border: 132 5% 78%;
+    --input: 150 10% 8%;
+    --ring: 8 75% 41%;
+    --radius: 0px;
   }
 
   .dark {
-    --background: 240 10% 5%;
-    --foreground: 0 0% 96%;
-    --card: 240 8% 8%;
-    --card-foreground: 0 0% 96%;
-    --popover: 240 8% 8%;
-    --popover-foreground: 0 0% 96%;
+    --background: 165 10% 8%; /* #121615 */
+    --foreground: 144 11% 91%; /* #E6EBE8 */
+    --card: 165 10% 8%;
+    --card-foreground: 144 11% 91%;
+    --popover: 165 10% 8%;
+    --popover-foreground: 144 11% 91%;
 
-    /* Lighter indigo #818CF8 for contrast on dark */
-    --primary: 234 89% 74%;
-    --primary-foreground: 240 10% 5%;
+    --primary: 144 11% 91%;
+    --primary-foreground: 165 10% 8%;
+    --signal: 10 100% 74%; /* #FF8F78 */
+    --grid: 163 11% 13%;
 
-    --secondary: 240 5% 14%;
-    --secondary-foreground: 0 0% 96%;
-    --muted: 240 5% 14%;
-    --muted-foreground: 240 5% 65%;
-    --accent: 240 5% 14%;
-    --accent-foreground: 0 0% 96%;
-    --destructive: 0 62% 40%;
-    --destructive-foreground: 0 0% 98%;
+    --secondary: 154 11% 12%;
+    --secondary-foreground: 144 11% 91%;
+    --muted: 154 11% 12%;
+    --muted-foreground: 147 6% 66%;
+    --accent: 154 11% 12%;
+    --accent-foreground: 144 11% 91%;
+    --destructive: 10 100% 74%;
+    --destructive-foreground: 165 10% 8%;
 
-    --border: 240 5% 17%;
-    --input: 240 5% 17%;
-    --ring: 234 89% 74%;
+    --border: 162 9% 21%;
+    --input: 144 11% 91%;
+    --ring: 10 100% 74%;
   }
 }
 
@@ -70,12 +73,152 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: "cv11", "ss01";
+    background-image: linear-gradient(hsl(var(--grid)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--grid)) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  ::selection {
+    background: hsl(var(--signal));
+    color: hsl(var(--background));
+  }
+
+  :focus-visible {
+    outline: 2px dashed hsl(var(--signal));
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
+  }
+}
+
+@layer components {
+  /* A drawing sheet: ink frame with red corner ticks. */
+  .sheet {
+    @apply relative border-[1.5px] border-foreground bg-background;
+  }
+  .sheet::before,
+  .sheet::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 0 solid hsl(var(--signal));
+  }
+  .sheet::before {
+    top: 8px;
+    left: 8px;
+    border-top-width: 2px;
+    border-left-width: 2px;
+  }
+  .sheet::after {
+    bottom: 8px;
+    right: 8px;
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+  }
+
+  /* Small mono label used for field names, captions and diagram text. */
+  .label {
+    @apply font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground;
+  }
+
+  /* Flow diagram: vertical on phones, horizontal from md up. */
+  .flow {
+    @apply flex flex-col items-stretch md:flex-row;
+  }
+  .flow-col {
+    @apply flex flex-col justify-center gap-2.5 md:flex-1;
+  }
+  .node {
+    @apply flex items-center justify-center border-[1.5px] border-foreground bg-background px-3.5 py-3 text-center font-mono text-[13px] font-semibold leading-snug;
+  }
+  .node-hub {
+    border-width: 2px;
+    border-color: hsl(var(--signal));
+    color: hsl(var(--signal));
+    outline: 1.5px solid hsl(var(--signal));
+    outline-offset: 3px;
+  }
+  .edge {
+    position: relative;
+    flex: none;
+    align-self: center;
+    width: 1.5px;
+    height: 44px;
+    background: hsl(var(--foreground));
+  }
+  .edge::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -1px;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top: 7px solid hsl(var(--foreground));
+    border-bottom: 0;
+  }
+  .edge-label {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    padding: 2px 4px;
+    background: hsl(var(--background));
+    @apply font-mono text-xs text-muted-foreground;
+  }
+  @media (min-width: 768px) {
+    .edge {
+      width: auto;
+      height: 1.5px;
+      flex: 0 0 var(--edge, 64px);
+    }
+    .edge::after {
+      left: auto;
+      right: -1px;
+      bottom: 50%;
+      transform: translateY(50%);
+      border: 5px solid transparent;
+      border-left: 7px solid hsl(var(--foreground));
+      border-right: 0;
+    }
+    .edge-label {
+      left: 50%;
+      top: -20px;
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Ink buttons, square, as on a drawing. */
+  .btn {
+    @apply inline-flex min-h-[46px] items-center gap-2 border-[1.5px] border-foreground bg-background px-5 font-bold text-foreground transition-colors;
+  }
+  .btn:hover {
+    border-color: hsl(var(--signal));
+    color: hsl(var(--signal));
+  }
+  .btn-primary {
+    @apply bg-foreground text-background;
+  }
+  .btn-primary:hover {
+    background: hsl(var(--signal));
+    border-color: hsl(var(--signal));
+    color: hsl(var(--background));
+  }
+  .btn-sm {
+    @apply min-h-[44px] px-3.5 text-sm;
+  }
+}
+
+@layer utilities {
+  .text-signal {
+    color: hsl(var(--signal));
+  }
+  .border-signal {
+    border-color: hsl(var(--signal));
   }
 }

@@ -46,17 +46,20 @@ const groups = [
 const alsoUsed = ["Make", "HubSpot", "ActiveCampaign", "Copilot Studio", "Notion", "ClickUp", "WordPress", "Shopify"];
 
 const TechStack = () => (
-  <section id="stack" className="border-t py-20 sm:py-28">
-    <div className="mx-auto max-w-5xl px-4 sm:px-6">
+  <section id="stack" className="py-16 sm:py-24">
+    <div className="mx-auto max-w-6xl px-4 sm:px-6">
       <SectionHeader title="Tools I work in" />
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map((g) => (
           <div key={g.name}>
-            <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{g.name}</h3>
+            <h3 className="label font-semibold">{g.name}</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {g.tools.map(([name, icon]) => (
-                <li key={name} className="flex items-center gap-2 rounded-md border bg-card py-1.5 pl-1.5 pr-3 text-sm">
-                  <img src={icon} alt="" className="h-6 w-6 rounded object-contain" loading="lazy" />
+                <li
+                  key={name}
+                  className="flex items-center gap-2 border-[1.5px] border-foreground bg-background py-1.5 pl-1.5 pr-3 text-sm font-semibold"
+                >
+                  <img src={icon} alt="" className="h-6 w-6 bg-white object-contain p-0.5" loading="lazy" />
                   {name}
                 </li>
               ))}
@@ -64,8 +67,8 @@ const TechStack = () => (
           </div>
         ))}
       </div>
-      <p className="mt-10 border-t pt-6 text-sm text-muted-foreground">
-        <span className="font-medium text-foreground">Also used:</span> {alsoUsed.join(" · ")}
+      <p className="mt-10 border-t border-dashed border-muted-foreground pt-6 text-sm text-muted-foreground">
+        <span className="font-bold text-foreground">Also used:</span> {alsoUsed.join(" · ")}
       </p>
     </div>
   </section>

@@ -1,60 +1,89 @@
 import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { CALENDLY_URL } from "@/lib/site";
 
-const stats = [
-  { value: "8+ years", label: "in IT" },
-  { value: "UTC+8", label: "works US hours" },
-];
-
 const Hero = () => (
-  <section id="top" className="pb-20 pt-28 sm:pb-28 sm:pt-40">
-    <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_auto] lg:gap-16">
-      <div>
-        <p className="font-mono text-xs uppercase tracking-widest text-primary">
-          Automation &amp; AI Integrations Specialist
-        </p>
-        <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+  <section id="top" className="pb-14 pt-24 sm:pb-20 sm:pt-32">
+    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="sheet px-5 pb-6 pt-8 sm:px-14 sm:pb-10 sm:pt-14">
+        <h1 className="max-w-[15ch] text-[2.4rem] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-[4.3rem]">
           I build automations, API integrations and AI agents.
         </h1>
-        <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+        <p className="mt-5 max-w-[38rem] text-lg leading-relaxed text-muted-foreground">
           I connect CRMs like GoHighLevel to clinic systems, forms, chat and internal tools using n8n, Zapier and
           APIs. I also use Claude Code to turn no-code workflows into maintainable services. Before this, I spent 8+
           years in IT.
         </p>
 
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button asChild size="lg">
-            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
-              Book a call
-            </a>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <a href="#work">
-              See case studies <ArrowRight className="ml-1 h-4 w-4" />
-            </a>
-          </Button>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+            Book a call
+          </a>
+          <a href="#work" className="btn">
+            See case studies <ArrowRight className="h-4 w-4" />
+          </a>
         </div>
-        <p className="mt-4 text-sm text-muted-foreground">Available for remote AI automation and integration work.</p>
 
-        <dl className="mt-12 grid max-w-xl grid-cols-2 gap-6 border-t pt-6">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <dt className="sr-only">{s.label}</dt>
-              <dd className="font-mono text-sm font-medium">{s.value}</dd>
-              <dd className="text-sm text-muted-foreground">{s.label}</dd>
+        <figure
+          className="relative mt-10 pb-7"
+          aria-label="Forms and chat feed a CRM like GoHighLevel, which n8n and Zapier connect to clinic systems and internal tools through APIs."
+        >
+          <div className="flow" aria-hidden>
+            <div className="flow-col">
+              <span className="node">Forms</span>
+              <span className="node">Chat</span>
             </div>
-          ))}
-        </dl>
-      </div>
+            <span className="edge"><span className="edge-label">webhook</span></span>
+            <div className="flow-col"><span className="node">CRM · GoHighLevel</span></div>
+            <span className="edge"><span className="edge-label">trigger</span></span>
+            <div className="flow-col"><span className="node node-hub">n8n · Zapier</span></div>
+            <span className="edge"><span className="edge-label">API</span></span>
+            <div className="flow-col">
+              <span className="node">Clinic systems</span>
+              <span className="node">Internal tools</span>
+            </div>
+          </div>
+          <figcaption className="absolute bottom-0 left-0 font-mono text-xs text-muted-foreground">
+            Fig. 1 — Typical build
+          </figcaption>
+        </figure>
 
-      <img
-        src="/photos/portrait-bw-square.png"
-        alt="DJ Raymundo"
-        width={452}
-        height={476}
-        className="order-first h-28 w-28 rounded-2xl border object-cover sm:h-36 sm:w-36 lg:order-last lg:h-80 lg:w-72"
-      />
+        <table className="ml-auto mt-7 w-full max-w-[520px] border-collapse text-[13px] sm:text-sm">
+          <tbody className="[&_td]:border-[1.5px] [&_td]:border-foreground [&_th]:border-[1.5px] [&_th]:border-foreground">
+            <tr>
+              <td rowSpan={3} className="w-16 p-0 sm:w-[92px]">
+                <img
+                  src="/photos/portrait-bw-square.png"
+                  alt="DJ Raymundo"
+                  width={452}
+                  height={476}
+                  className="block h-full min-h-[110px] w-16 object-cover grayscale sm:w-[92px]"
+                />
+              </td>
+              <th scope="row" className="label w-[5.5rem] p-1.5 text-left align-top font-semibold sm:w-[7.5rem] sm:p-2">
+                Drawn by
+              </th>
+              <td className="p-1.5 font-semibold sm:p-2">DJ Raymundo</td>
+            </tr>
+            <tr>
+              <th scope="row" className="label p-1.5 text-left align-top font-semibold sm:p-2">
+                Title
+              </th>
+              <td className="p-1.5 font-semibold sm:p-2">Automation &amp; AI Integrations Specialist</td>
+            </tr>
+            <tr>
+              <th scope="row" className="label p-1.5 text-left align-top font-semibold sm:p-2">
+                Experience
+              </th>
+              <td className="p-1.5 font-semibold sm:p-2">8+ years in IT · UTC+8 · works US hours</td>
+            </tr>
+            <tr>
+              <td colSpan={3} className="text-signal p-1.5 font-semibold sm:p-2">
+                Available for remote AI automation and integration work.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 );

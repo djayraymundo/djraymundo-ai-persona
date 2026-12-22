@@ -87,69 +87,87 @@ const gallery = [
     caption: "ScoreApp results split by score and update the contact in GoHighLevel.",
   },
 ];
+// Small flow diagram per case study, using only terms from its approved Build text. Keyed by title.
+const flows: Record<string, { nodes: [string, string, string]; edges: [string, string] }> = {
+  "GoHighLevel to AthenaHealth integration": { nodes: ["GoHighLevel", "n8n", "AthenaHealth"], edges: ["patients · payments", "API"] },
+  "Zapier to n8n migration": { nodes: ["Zapier", "Rebuild & test", "n8n"], edges: ["each client", "one at a time"] },
+  "AI chatbot in n8n": { nodes: ["Patient question", "n8n AI agent", "Answer"], edges: ["either location", "location-specific"] },
+  "Estimate form and lead routing": { nodes: ["GHL estimate form", "Workflow", "GHL pipeline"], edges: ["on submit", "route lead"] },
+  "Area code lookup Chrome extension (coverage update)": { nodes: ["US area code", "Extension", "Location"], edges: ["lookup", "closest code"] },
+};
+
+const Flow = ({ title }: { title: string }) => {
+  const f = flows[title];
+  if (!f) return null;
+  return (
+    <div className="flow mt-6 max-w-[720px] [--edge:150px]" aria-hidden>
+      <div className="flow-col md:[&>.node]:flex-1"><span className="node">{f.nodes[0]}</span></div>
+      <span className="edge"><span className="edge-label">{f.edges[0]}</span></span>
+      <div className="flow-col md:[&>.node]:flex-1"><span className="node node-hub">{f.nodes[1]}</span></div>
+      <span className="edge"><span className="edge-label">{f.edges[1]}</span></span>
+      <div className="flow-col md:[&>.node]:flex-1"><span className="node">{f.nodes[2]}</span></div>
+    </div>
+  );
+};
 
 const Work = () => {
   const [open, setOpen] = useState<(typeof gallery)[number] | null>(null);
 
   return (
-    <section id="work" className="border-t py-20 sm:py-28">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <SectionHeader
-          title="Selected case studies"
-          intro="A few recent builds. Client names are kept private."
-        />
+    <section id="work" className="py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionHeader title="Selected case studies" intro="A few recent builds. Client names are kept private." />
 
-        <div className="divide-y border-y">
-          {caseStudies.map((c, i) => (
-            <article key={c.title} className="grid gap-4 py-8 md:grid-cols-[220px_1fr] md:gap-10">
-              <div>
-                <p className="font-mono text-xs text-primary">{String(i + 1).padStart(2, "0")}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{c.client}</p>
-                <h3 className="mt-1 text-lg font-semibold leading-snug">{c.title}</h3>
-              </div>
-              <div>
-                <dl className="grid gap-3 text-[15px]">
-                  {[
-                    ["Problem", c.problem],
-                    ["Build", c.build],
-                    ["Result", c.result],
-                  ].map(([k, v]) => (
-                    <div key={k} className="grid gap-1 sm:grid-cols-[80px_1fr] sm:gap-4">
-                      <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground sm:pt-1">{k}</dt>
-                      <dd className={k === "Result" ? "font-medium" : "text-muted-foreground"}>{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {c.tags.map((t) => (
-                    <li key={t} className="rounded-md border px-2 py-0.5 font-mono text-xs text-muted-foreground">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+        <div className="space-y-6">
+          {caseStudies.map((c) => (
+            <article key={c.title} className="border-[1.5px] border-foreground bg-background px-5 py-6 sm:px-12 sm:py-10">
+              <p className="label font-semibold">{c.client}</p>
+              <h3 className="mt-1.5 text-[1.375rem] font-extrabold leading-tight tracking-[-0.015em]">{c.title}</h3>
+              <Flow title={c.title} />
+              <dl className="mt-7">
+                {[
+                  ["Problem", c.problem],
+                  ["Build", c.build],
+                  ["Result", c.result],
+                ].map(([k, v]) => (
+                  <div key={k} className="grid gap-1 border-t border-dashed border-muted-foreground py-3.5 sm:grid-cols-[6.5rem_1fr] sm:gap-4">
+                    <dt className="text-signal font-mono text-xs font-semibold uppercase leading-[1.9] tracking-[0.08em]">{k}</dt>
+                    <dd className={k === "Result" ? "text-[17px] font-bold leading-relaxed" : "text-[17px] leading-relaxed text-muted-foreground"}>
+                      {v}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {c.tags.map((t) => (
+                  <li key={t} className="border border-foreground px-2.5 py-0.5 font-mono text-xs">
+                    {t}
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>
 
-        <h3 className="mt-16 text-lg font-semibold">Workflow gallery</h3>
+        <h3 className="mt-16 text-2xl font-extrabold tracking-[-0.02em]">Workflow gallery</h3>
         <p className="mt-1 text-muted-foreground">Screenshots from other builds. Click to enlarge.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {gallery.map((g) => (
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {gallery.map((g, i) => (
             <button
               key={g.src}
               onClick={() => setOpen(g)}
-              className="group overflow-hidden rounded-lg border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group border-[1.5px] border-foreground bg-background text-left transition-colors hover:border-signal"
             >
               <img
                 src={g.src}
                 alt={`${g.title} workflow screenshot`}
                 loading="lazy"
-                className="aspect-[16/10] w-full bg-muted object-contain transition-opacity group-hover:opacity-80"
+                className="aspect-[16/10] w-full border-b-[1.5px] border-foreground bg-muted object-contain p-1.5"
               />
-              <span className="block border-t px-4 py-3">
-                <span className="block text-sm font-medium">{g.title}</span>
-                <span className="mt-1 block text-sm text-muted-foreground">{g.caption}</span>
+              <span className="block px-4 py-3">
+                <span className="label block">Plate {i + 1}</span>
+                <span className="mt-1 block font-bold group-hover:text-signal">{g.title}</span>
+                <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{g.caption}</span>
               </span>
             </button>
           ))}
@@ -157,7 +175,7 @@ const Work = () => {
       </div>
 
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
-        <DialogContent className="max-w-[95vw] p-2 sm:max-w-5xl">
+        <DialogContent className="max-w-[95vw] border-[1.5px] border-foreground p-2 sm:max-w-5xl">
           <DialogTitle className="sr-only">{open?.title}</DialogTitle>
           {open && <img src={open.src} alt={`${open.title} workflow screenshot`} className="max-h-[85vh] w-full object-contain" />}
         </DialogContent>

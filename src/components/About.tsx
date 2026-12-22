@@ -9,11 +9,11 @@ const facts = [
 ];
 
 const About = () => (
-  <section id="about" className="border-t py-20 sm:py-28">
-    <div className="mx-auto grid max-w-5xl gap-12 px-4 sm:px-6 md:grid-cols-[1fr_280px]">
+  <section id="about" className="py-16 sm:py-24">
+    <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_420px] lg:gap-14">
       <div>
         <SectionHeader title="Hi, I'm DJ." />
-        <div className="-mt-4 max-w-2xl space-y-4 text-lg text-muted-foreground">
+        <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-muted-foreground">
           <p>
             Before automation, I spent 8+ years in IT at DBP Service Corporation, from 2016 to 2024. I handled Tier-2
             support, hardware and networks across 6 branches and 3 satellite offices, managed user accounts and
@@ -26,11 +26,11 @@ const About = () => (
           </p>
         </div>
       </div>
-      <dl className="space-y-5 self-end border-t pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+      <dl className="self-end border-[1.5px] border-foreground bg-background">
         {facts.map(([k, v]) => (
-          <div key={k}>
-            <dt className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{k}</dt>
-            <dd className="mt-1">{v}</dd>
+          <div key={k} className="grid grid-cols-[8.75rem_1fr] border-t-[1.5px] border-foreground first:border-t-0">
+            <dt className="label border-r-[1.5px] border-foreground p-2.5 font-semibold">{k}</dt>
+            <dd className="p-2.5 text-[15px] font-semibold leading-snug">{v}</dd>
           </div>
         ))}
       </dl>
