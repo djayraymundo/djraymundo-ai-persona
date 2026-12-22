@@ -21,7 +21,7 @@ const services = [
     title: "AI agents & chatbots",
     description:
       "Chat and back-office agents built on GPT, Claude or Gemini, grounded in your own documents and wired into your CRM.",
-    tools: ["n8n", "OpenAI", "Gemini"],
+    tools: ["n8n", "GPT", "Claude", "Gemini"],
   },
   {
     icon: Database,
@@ -35,7 +35,7 @@ const services = [
 const Services = () => (
   <section id="services" className="border-t py-20 sm:py-28">
     <div className="mx-auto max-w-5xl px-4 sm:px-6">
-      <SectionHeader index="01" label="Services" title="What I build" />
+      <SectionHeader title="What I build" />
       <div className="grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2">
         {services.map(({ icon: Icon, title, description, tools }) => (
           <div key={title} className="bg-background p-6 sm:p-8">

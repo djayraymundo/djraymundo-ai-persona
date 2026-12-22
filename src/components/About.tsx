@@ -12,7 +12,7 @@ const About = () => (
   <section id="about" className="border-t py-20 sm:py-28">
     <div className="mx-auto grid max-w-5xl gap-12 px-4 sm:px-6 md:grid-cols-[1fr_280px]">
       <div>
-        <SectionHeader index="05" label="About" title="Hi, I'm DJ." />
+        <SectionHeader title="Hi, I'm DJ." />
         <div className="-mt-4 max-w-2xl space-y-4 text-lg text-muted-foreground">
           <p>
             Before automation, I spent 8+ years in IT at DBP Service Corporation, from 2016 to 2024. I handled Tier-2

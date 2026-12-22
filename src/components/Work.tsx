@@ -53,10 +53,39 @@ const caseStudies = [
 ];
 
 const gallery = [
-  ...[1, 2, 3, 4, 5].map((n) => ({ src: `/work/n8n-${n}.png`, tool: "n8n" })),
-  ...[1, 2, 3].map((n) => ({ src: `/work/ghl-${n}.png`, tool: "GoHighLevel" })),
-  ...[1, 2, 3, 4, 5, 6, 7].map((n) => ({ src: `/work/zapier-${n}.png`, tool: "Zapier" })),
-  ...[1, 2, 3, 4].map((n) => ({ src: `/work/make-${n}.png`, tool: "Make" })),
+  {
+    src: "/work/n8n-5.png",
+    title: "Project intake assistant (n8n)",
+    caption:
+      "A form submission is sorted by urgency, an AI agent structures it, and it becomes a Monday.com item with a Google Chat alert. A follow-up branch emails people who react.",
+  },
+  {
+    src: "/work/n8n-2.png",
+    title: "Video publishing pipeline (n8n + APIs)",
+    caption:
+      "A new Drive file is transcribed with Whisper, gets metadata from GPT and a thumbnail from Bannerbear, then is posted through the Vista Social API, with Asana, Slack and email on failure.",
+  },
+  {
+    src: "/work/n8n-1.png",
+    title: "Messenger chatbot (n8n)",
+    caption:
+      "Verifies the Facebook webhook, answers from a knowledge-base document with a Gemini agent, and checks or books Google Calendar slots.",
+  },
+  {
+    src: "/work/ghl-2.png",
+    title: "SMS lead follow-up (GoHighLevel)",
+    caption: "Form submission, then a tag, an SMS and a call, with branches for replies and timeouts.",
+  },
+  {
+    src: "/work/ghl-3.png",
+    title: "Score-based email (GoHighLevel)",
+    caption: "New contacts tagged low, medium or high get a matching email.",
+  },
+  {
+    src: "/work/zapier-7.png",
+    title: "Quiz score routing (Zapier)",
+    caption: "ScoreApp results split by score and update the contact in GoHighLevel.",
+  },
 ];
 
 const Work = () => {
@@ -66,8 +95,6 @@ const Work = () => {
     <section id="work" className="border-t py-20 sm:py-28">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <SectionHeader
-          index="02"
-          label="Work"
           title="Selected case studies"
           intro="A few recent builds. Client names are kept private."
         />
@@ -107,8 +134,8 @@ const Work = () => {
 
         <h3 className="mt-16 text-lg font-semibold">Workflow gallery</h3>
         <p className="mt-1 text-muted-foreground">Screenshots from other builds. Click to enlarge.</p>
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {gallery.map((g, i) => (
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {gallery.map((g) => (
             <button
               key={g.src}
               onClick={() => setOpen(g)}
@@ -116,11 +143,14 @@ const Work = () => {
             >
               <img
                 src={g.src}
-                alt={`${g.tool} workflow screenshot ${i + 1}`}
+                alt={`${g.title} workflow screenshot`}
                 loading="lazy"
                 className="aspect-[16/10] w-full bg-muted object-contain transition-opacity group-hover:opacity-80"
               />
-              <span className="block border-t px-3 py-2 font-mono text-xs text-muted-foreground">{g.tool}</span>
+              <span className="block border-t px-4 py-3">
+                <span className="block text-sm font-medium">{g.title}</span>
+                <span className="mt-1 block text-sm text-muted-foreground">{g.caption}</span>
+              </span>
             </button>
           ))}
         </div>
@@ -128,8 +158,8 @@ const Work = () => {
 
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
         <DialogContent className="max-w-[95vw] p-2 sm:max-w-5xl">
-          <DialogTitle className="sr-only">{open?.tool} workflow screenshot</DialogTitle>
-          {open && <img src={open.src} alt={`${open.tool} workflow`} className="max-h-[85vh] w-full object-contain" />}
+          <DialogTitle className="sr-only">{open?.title}</DialogTitle>
+          {open && <img src={open.src} alt={`${open.title} workflow screenshot`} className="max-h-[85vh] w-full object-contain" />}
         </DialogContent>
       </Dialog>
     </section>

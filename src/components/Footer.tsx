@@ -10,9 +10,6 @@ const Footer = () => (
             {l.label}
           </a>
         ))}
-        <a href="#contact" className="hover:text-foreground">
-          Contact
-        </a>
       </nav>
     </div>
   </footer>
