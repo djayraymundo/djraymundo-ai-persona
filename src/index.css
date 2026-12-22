@@ -2,107 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
+/* Schematic world: drafting paper, ink linework, one red-ink markup accent. All colors are HSL. */
 @layer base {
   :root {
-    /* Clean Professional White Theme */
-    --background: 0 0% 100%;
-    --foreground: 240 10% 4%;
+    --background: 60 23% 97%; /* paper #FAFAF7 */
+    --foreground: 150 10% 8%; /* ink #131715 */
+    --card: 60 23% 97%;
+    --card-foreground: 150 10% 8%;
+    --popover: 60 23% 97%;
+    --popover-foreground: 150 10% 8%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 4%;
+    /* Primary actions are ink; --signal is the red-ink markup accent */
+    --primary: 150 10% 8%;
+    --primary-foreground: 60 23% 97%;
+    --signal: 8 75% 41%; /* #B8301A */
+    --grid: 84 10% 91%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 4%;
+    --secondary: 90 12% 93%;
+    --secondary-foreground: 150 10% 8%;
+    --muted: 90 12% 93%;
+    --muted-foreground: 150 5% 31%;
+    --accent: 90 12% 93%;
+    --accent-foreground: 150 10% 8%;
+    --destructive: 8 75% 41%;
+    --destructive-foreground: 60 23% 97%;
 
-    /* Clean black primary */
-    --primary: 240 10% 4%;
-    --primary-foreground: 0 0% 98%;
-    --primary-glow: 240 5% 25%;
-
-    /* Light gray secondary */
-    --secondary: 240 4% 96%;
-    --secondary-foreground: 240 6% 10%;
-
-    /* Muted grays */
-    --muted: 240 4% 96%;
-    --muted-foreground: 240 4% 46%;
-
-    /* Subtle accent */
-    --accent: 240 4% 96%;
-    --accent-foreground: 240 6% 10%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
-    --ring: 240 10% 4%;
-
-    --radius: 0.5rem;
-
-    /* Clean gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(240, 10%, 4%), hsl(240, 5%, 25%));
-    --gradient-secondary: linear-gradient(135deg, hsl(240, 4%, 96%), hsl(240, 4%, 96%));
-    --gradient-hero: linear-gradient(135deg, hsl(0, 0%, 100%), hsl(240, 4%, 96%));
-    
-    /* Subtle shadows */
-    --shadow-glow: 0 2px 8px -2px hsl(240, 10%, 4% / 0.1);
-    --shadow-card: 0 1px 3px 0 hsl(240, 10%, 4% / 0.1), 0 1px 2px -1px hsl(240, 10%, 4% / 0.1);
-    
-    /* Smooth animations */
-    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-
-    --sidebar-background: 0 0% 9%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 0 0% 98%;
-    --sidebar-primary-foreground: 0 0% 7%;
-    --sidebar-accent: 0 0% 14%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 0 0% 14%;
-    --sidebar-ring: 0 0% 83%;
+    --border: 132 5% 78%;
+    --input: 150 10% 8%;
+    --ring: 8 75% 41%;
+    --radius: 0px;
   }
 
   .dark {
-    --background: 240 10% 4%;
-    --foreground: 0 0% 98%;
+    --background: 165 10% 8%; /* #121615 */
+    --foreground: 144 11% 91%; /* #E6EBE8 */
+    --card: 165 10% 8%;
+    --card-foreground: 144 11% 91%;
+    --popover: 165 10% 8%;
+    --popover-foreground: 144 11% 91%;
 
-    --card: 240 10% 4%;
-    --card-foreground: 0 0% 98%;
+    --primary: 144 11% 91%;
+    --primary-foreground: 165 10% 8%;
+    --signal: 10 100% 74%; /* #FF8F78 */
+    --grid: 163 11% 13%;
 
-    --popover: 240 10% 4%;
-    --popover-foreground: 0 0% 98%;
+    --secondary: 154 11% 12%;
+    --secondary-foreground: 144 11% 91%;
+    --muted: 154 11% 12%;
+    --muted-foreground: 147 6% 66%;
+    --accent: 154 11% 12%;
+    --accent-foreground: 144 11% 91%;
+    --destructive: 10 100% 74%;
+    --destructive-foreground: 165 10% 8%;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 10% 4%;
-
-    --secondary: 240 4% 16%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 240 4% 16%;
-    --muted-foreground: 240 5% 65%;
-
-    --accent: 240 4% 16%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 85% 97%;
-
-    --border: 240 4% 16%;
-    --input: 240 4% 16%;
-    --ring: 0 0% 98%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 162 9% 21%;
+    --input: 144 11% 91%;
+    --ring: 10 100% 74%;
   }
 }
 
@@ -111,119 +66,159 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
-  }
-
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: linear-gradient(hsl(var(--grid)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--grid)) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 
-  ::-webkit-scrollbar-track {
-    @apply bg-background;
+  ::selection {
+    background: hsl(var(--signal));
+    color: hsl(var(--background));
   }
 
-  ::-webkit-scrollbar-thumb {
-    @apply bg-primary/30 rounded-full;
+  :focus-visible {
+    outline: 2px dashed hsl(var(--signal));
+    outline-offset: 3px;
   }
 
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-primary/50;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
 @layer components {
-  /* Glow effect for buttons */
-  .btn-glow {
-    transition: var(--transition-smooth);
+  /* A drawing sheet: ink frame with red corner ticks. */
+  .sheet {
+    @apply relative border-[1.5px] border-foreground bg-background;
+  }
+  .sheet::before,
+  .sheet::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 0 solid hsl(var(--signal));
+  }
+  .sheet::before {
+    top: 8px;
+    left: 8px;
+    border-top-width: 2px;
+    border-left-width: 2px;
+  }
+  .sheet::after {
+    bottom: 8px;
+    right: 8px;
+    border-bottom-width: 2px;
+    border-right-width: 2px;
   }
 
-  .btn-glow:hover {
-    box-shadow: var(--shadow-glow);
+  /* Small mono label used for field names, captions and diagram text. */
+  .label {
+    @apply font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground;
   }
 
-  /* Animated gradient background */
-  .bg-gradient-animated {
-    background: linear-gradient(-45deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--accent)), hsl(var(--primary-glow)));
-    background-size: 400% 400%;
-    animation: gradient 8s ease infinite;
+  /* Flow diagram: vertical on phones, horizontal from md up. */
+  .flow {
+    @apply flex flex-col items-stretch md:flex-row;
   }
-
-  @keyframes gradient {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+  .flow-col {
+    @apply flex flex-col justify-center gap-2.5 md:flex-1;
   }
-
-  /* Float animation */
-  .float {
-    animation: float 6s ease-in-out infinite;
+  .node {
+    @apply flex items-center justify-center border-[1.5px] border-foreground bg-background px-3.5 py-3 text-center font-mono text-[13px] font-semibold leading-snug;
   }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
+  .node-hub {
+    border-width: 2px;
+    border-color: hsl(var(--signal));
+    color: hsl(var(--signal));
+    outline: 1.5px solid hsl(var(--signal));
+    outline-offset: 3px;
   }
-
-  /* Fade in animations */
-  .fade-in {
-    animation: fadeIn 0.8s ease-out forwards;
+  .edge {
+    position: relative;
+    flex: none;
+    align-self: center;
+    width: 1.5px;
+    height: 44px;
+    background: hsl(var(--foreground));
   }
-
-  .fade-in-up {
-    animation: fadeInUp 0.8s ease-out forwards;
+  .edge::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -1px;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top: 7px solid hsl(var(--foreground));
+    border-bottom: 0;
   }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+  .edge-label {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    padding: 2px 4px;
+    background: hsl(var(--background));
+    @apply font-mono text-xs text-muted-foreground;
   }
-
-  @keyframes fadeInUp {
-    from { 
-      opacity: 0;
-      transform: translateY(30px);
+  @media (min-width: 768px) {
+    .edge {
+      width: auto;
+      height: 1.5px;
+      flex: 0 0 var(--edge, 64px);
     }
-    to { 
-      opacity: 1;
-      transform: translateY(0);
+    .edge::after {
+      left: auto;
+      right: -1px;
+      bottom: 50%;
+      transform: translateY(50%);
+      border: 5px solid transparent;
+      border-left: 7px solid hsl(var(--foreground));
+      border-right: 0;
     }
-  }
-
-  /* Marquee animation */
-  .animate-marquee {
-    animation: marquee 15s linear infinite;
-  }
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
+    .edge-label {
+      left: 50%;
+      top: -20px;
       transform: translateX(-50%);
     }
   }
 
-  /* Smooth scroll animation for tech icons */
-  .animate-scroll {
-    animation: scroll 30s linear infinite;
+  /* Ink buttons, square, as on a drawing. */
+  .btn {
+    @apply inline-flex min-h-[46px] items-center gap-2 border-[1.5px] border-foreground bg-background px-5 font-bold text-foreground transition-colors;
   }
-
-  @keyframes scroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
+  .btn:hover {
+    border-color: hsl(var(--signal));
+    color: hsl(var(--signal));
   }
+  .btn-primary {
+    @apply bg-foreground text-background;
+  }
+  .btn-primary:hover {
+    background: hsl(var(--signal));
+    border-color: hsl(var(--signal));
+    color: hsl(var(--background));
+  }
+  .btn-sm {
+    @apply min-h-[44px] px-3.5 text-sm;
+  }
+}
 
-  .animate-scroll:hover {
-    animation-play-state: paused;
+@layer utilities {
+  .text-signal {
+    color: hsl(var(--signal));
+  }
+  .border-signal {
+    border-color: hsl(var(--signal));
   }
 }

@@ -1,79 +1,86 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import profileImage from "@/assets/profile-photo.jpg";
+import SectionHeader from "./SectionHeader";
 
-const About = () => {
-  const skills = [
-    "AI Automation", "No-Code Solutions", "CRM Management", "Zapier", "Make.com", 
-    "n8n", "HubSpot", "Go High Level", "WordPress", "Chatbot Development"
-  ];
+const facts: [string, string | string[]][] = [
+  ["Location", "Philippines (UTC+8), fully remote, used to US hours"],
+  ["Certifications", ["Microsoft Certified: Azure Fundamentals", "Cisco Introduction to Cybersecurity"]],
+  ["Education", "BS Information Technology, Lorma Colleges"],
+  ["Industries", "Healthcare, wellness, home services, legal"],
+];
 
-  return (
-    <section id="about" className="py-12 sm:py-20 bg-muted/30">
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12 sm:mb-16 fade-in">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-4">
-              About Me
-            </h2>
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto px-4">
-              Transforming businesses through intelligent automation and seamless digital workflows
-            </p>
-          </div>
+const experience = [
+  {
+    dates: "Nov 2025 – Present",
+    role: "AI Automation Specialist, US-based company (remote)",
+    points: [
+      "Build and maintain n8n workflows on self-hosted AWS EC2, connecting GoHighLevel, MyCase, AthenaHealth and other APIs.",
+      "Move production n8n workflows to code-based services using Claude Code.",
+      "Built a centralized n8n error-handling and retry workflow.",
+    ],
+  },
+  {
+    dates: "May 2025 – Oct 2025",
+    role: "Freelance WordPress and Automation Specialist",
+    points: ["Built custom WordPress sites and automated client workflows with Zapier, n8n and GoHighLevel."],
+  },
+  {
+    dates: "Nov 2024 – Apr 2025",
+    role: "Virtual Assistant, LREI Property Mgmt. LLC (US, remote)",
+    points: ["Managed property databases, online listings and client scheduling."],
+  },
+  {
+    dates: "May 2016 – Oct 2024",
+    role: "IT Support, DBP Service Corporation (Philippines)",
+    points: [
+      "Provided Tier-2 support and maintained hardware and networks across 6 branches and 3 satellite offices.",
+      "Led the Windows 11 upgrade for 300+ workstations.",
+    ],
+  },
+];
 
-          <div className="max-w-4xl mx-auto">
-            {/* About Content */}
-            <div className="fade-in-up">
-              <Card className="bg-card/50 border-border/50 shadow-card">
-                <CardContent className="p-4 sm:p-6 md:p-8">
-                  <h3 className="text-2xl font-bold text-primary mb-6 text-center">
-                    Automation Specialist & Virtual Assistant
-                  </h3>
-                  
-                  <div className="space-y-4 text-foreground/90 leading-relaxed">
-                    <p>
-                      I'm an AI Automation Specialist who turns complex processes into smart, seamless systems that just work. 
-                      I thrive on finding better, faster ways to get things done, transforming bottlenecks into smooth, automated flows.
-                    </p>
-                    
-                    <p>
-                      With real-world experience in CRM platforms like HubSpot and Go High Level, and automation tools such as 
-                      Zapier, Make, and n8n, I build digital pipelines that work around the clock — faster, smarter, and with zero guesswork.
-                    </p>
-                    
-                    <p>
-                      From automating lead follow-ups to streamlining onboarding and designing multi-step workflows across multiple platforms, 
-                      I make businesses run like precision engines.
-                    </p>
-                    
-                    <p className="font-semibold text-primary">
-                      I don't just automate tasks. I create systems that think ahead, adapt instantly, and keep everything moving without missing a beat.
-                    </p>
-                  </div>
-
-                  {/* Skills */}
-                  <div className="mt-8">
-                    <h4 className="text-lg font-semibold text-foreground mb-4">Core Expertise</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {skills.map((skill, index) => (
-                        <Badge 
-                          key={index} 
-                          variant="secondary" 
-                          className="bg-primary/10 text-primary border-primary/20 hover:bg-primary/20 transition-colors"
-                        >
-                          {skill}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
+const About = () => (
+  <section id="about" className="py-16 sm:py-24">
+    <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_420px] lg:gap-14">
+      <div>
+        <SectionHeader title="Hi, I'm DJ." />
+        <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-muted-foreground">
+          <p>Before automation, I spent 8+ years in IT, supporting users, hardware and networks across multiple branches.</p>
+          <p>
+            That job taught me to map a process before changing it, test before launch, and document what I hand
+            over. I bring the same habits to automation: most of my builds connect a CRM like GoHighLevel to the rest
+            of a business, with n8n or Zapier in between and AI where it helps.
+          </p>
         </div>
       </div>
-    </section>
-  );
-};
+      <dl className="self-end border-[1.5px] border-foreground bg-background">
+        {facts.map(([k, v]) => (
+          <div key={k} className="grid grid-cols-[8.75rem_1fr] border-t-[1.5px] border-foreground first:border-t-0">
+            <dt className="label border-r-[1.5px] border-foreground p-2.5 font-semibold">{k}</dt>
+            <dd className="p-2.5 text-[15px] font-semibold leading-snug">
+              {Array.isArray(v) ? v.map((line) => <span key={line} className="mt-1.5 block first:mt-0">{line}</span>) : v}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div className="lg:col-span-2">
+        <h3 className="label font-semibold">Experience</h3>
+        <ol className="mt-3 border-t border-dashed border-muted-foreground">
+          {experience.map((e) => (
+            <li key={e.dates} className="grid gap-1 border-b border-dashed border-muted-foreground py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <p className="font-mono text-xs leading-[1.9] text-muted-foreground">{e.dates}</p>
+              <div>
+                <p className="font-bold">{e.role}</p>
+                <ul className="mt-1 space-y-1 text-[15px] leading-relaxed text-muted-foreground">
+                  {e.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+);
 
 export default About;
