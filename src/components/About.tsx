@@ -1,9 +1,11 @@
 import SectionHeader from "./SectionHeader";
 
 const facts = [
-  ["Background", "8+ years in IT"],
-  ["Industries", "Healthcare, wellness, home services"],
-  ["Location", "Remote, working worldwide"],
+  ["Location", "Philippines (UTC+8), fully remote, used to US hours"],
+  ["Now", "AI automation and integrations for US clients, since 2025"],
+  ["Experience", "IT, DBP Service Corporation, May 2016 – Oct 2024"],
+  ["Certifications", "Microsoft Certified: Azure Fundamentals · Cisco Introduction to Cybersecurity"],
+  ["Industries", "Healthcare, wellness, home services, legal"],
 ];
 
 const About = () => (
@@ -13,12 +15,14 @@ const About = () => (
         <SectionHeader index="05" label="About" title="Hi, I'm DJ." />
         <div className="-mt-4 max-w-2xl space-y-4 text-lg text-muted-foreground">
           <p>
-            I spent 8+ years in IT before moving into automation. That background shapes how I build: I map the
-            process first, test with real data, and document what I ship so it keeps working after I hand it off.
+            Before automation, I spent 8+ years in IT at DBP Service Corporation, from 2016 to 2024. I handled Tier-2
+            support, hardware and networks across 6 branches and 3 satellite offices, managed user accounts and
+            access, and worked on a Windows 11 upgrade for 300+ workstations.
           </p>
           <p>
-            Most of my work connects a CRM like GoHighLevel to the rest of a business, such as clinic systems, forms,
-            chat and internal tools, with n8n or Zapier in between and AI where it actually saves time.
+            That job taught me to map a process before changing it, test before launch, and document what I hand
+            over. I bring the same habits to automation: most of my builds connect a CRM like GoHighLevel to the rest
+            of a business, with n8n or Zapier in between and AI where it helps.
           </p>
         </div>
       </div>
