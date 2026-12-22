@@ -26,7 +26,7 @@ Their job on the site: judge quickly whether DJ can do the work, then make conta
 
 A one-page personal portfolio for DJ Raymundo, Automation & AI Integrations Specialist. It shows what DJ builds, with proof of the work, and turns a convinced visitor into a booked call.
 
-Success: a qualified visitor books the 30-minute Calendly call. The call works for interviews as well as client sales calls, so "Book a call" and the copy around it must read naturally to a hiring manager, not only to a buyer. Backup routes: email and resume.
+Success: a qualified visitor books the 30-minute Calendly call. The call works for interviews as well as client sales calls, so "Book a call" and the copy around it must read naturally to a hiring manager, not only to a buyer. Backup route: email.
 
 ## Positioning
 
@@ -66,7 +66,7 @@ Core stack: n8n, GoHighLevel, Zapier, REST APIs and webhooks, and AI agents (GPT
   - Coverage update to an existing area code lookup Chrome extension. DJ updated this tool but did not build it originally.
 - 19 workflow screenshots in `public/work/` (n8n, GoHighLevel, Zapier, Make).
 - Background: 8+ years in IT.
-- Resume: a backup route, but no resume file is in the repo yet. DJ needs to supply it before the site can link to it.
+- Experience: shown directly on the site in the About section (work history, certifications, education). There is no resume file and the site does not link to one.
 - Absent, so do not fabricate: testimonials, client logos, metrics, Upwork rating or review count, pricing, certifications.
 
 ## Product Principles
