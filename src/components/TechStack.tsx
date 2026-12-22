@@ -1,44 +1,32 @@
-import n8n from "@/assets/icons/n8n.png";
-import zapier from "@/assets/icons/zapier.png";
-import webhooks from "@/assets/icons/webhooks.png";
-import gohighlevel from "@/assets/icons/gohighlevel.png";
-import chatgpt from "@/assets/icons/chatgpt.png";
-import claude from "@/assets/icons/claude.png";
-import gemini from "@/assets/icons/gemini.png";
-import airtable from "@/assets/icons/airtable.png";
-import googleWorkspace from "@/assets/icons/google-workspace.png";
-import slack from "@/assets/icons/slack.png";
-import asana from "@/assets/icons/asana.png";
-import monday from "@/assets/icons/monday.png";
 import SectionHeader from "./SectionHeader";
 
 const groups = [
   {
     name: "Automation & CRM",
     tools: [
-      ["n8n", n8n],
-      ["Zapier", zapier],
-      ["GoHighLevel", gohighlevel],
-      ["APIs & webhooks", webhooks],
+      "n8n",
+      "Zapier",
+      "GoHighLevel",
+      "APIs & webhooks",
     ],
   },
   {
     name: "AI",
     tools: [
-      ["ChatGPT", chatgpt],
-      ["Claude", claude],
-      ["Claude Code", claude],
-      ["Gemini", gemini],
+      "ChatGPT",
+      "Claude",
+      "Claude Code",
+      "Gemini",
     ],
   },
   {
     name: "Data & ops",
     tools: [
-      ["Google Workspace", googleWorkspace],
-      ["Slack", slack],
-      ["Airtable", airtable],
-      ["Monday.com", monday],
-      ["Asana", asana],
+      "Google Workspace",
+      "Slack",
+      "Airtable",
+      "Monday.com",
+      "Asana",
     ],
   },
 ];
@@ -54,12 +42,11 @@ const TechStack = () => (
           <div key={g.name}>
             <h3 className="label font-semibold">{g.name}</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
-              {g.tools.map(([name, icon]) => (
+              {g.tools.map((name) => (
                 <li
                   key={name}
-                  className="flex items-center gap-2 border-[1.5px] border-foreground bg-background py-1.5 pl-1.5 pr-3 text-sm font-semibold"
+                  className="border-[1.5px] border-foreground bg-background px-3 py-1.5 text-sm font-semibold"
                 >
-                  <img src={icon} alt="" className="h-6 w-6 bg-white object-contain p-0.5" loading="lazy" />
                   {name}
                 </li>
               ))}
