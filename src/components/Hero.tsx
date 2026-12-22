@@ -4,7 +4,7 @@ import { CALENDLY_URL } from "@/lib/site";
 
 const stats = [
   { value: "8+ years", label: "in IT" },
-  { value: "n8n · GHL · Zapier", label: "core stack" },
+  { value: "UTC+8", label: "works US hours" },
 ];
 
 const Hero = () => (
@@ -15,17 +15,18 @@ const Hero = () => (
           Automation &amp; AI Integrations Specialist
         </p>
         <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-          I build the automations and AI agents that run your back office.
+          I build automations, API integrations and AI agents.
         </h1>
         <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-          I connect GoHighLevel, n8n, Zapier and the APIs behind your tools, so leads, records and payments
-          move on their own instead of by copy-paste.
+          I connect CRMs like GoHighLevel to clinic systems, forms, chat and internal tools using n8n, Zapier and
+          APIs. I also use Claude Code to turn no-code workflows into maintainable services. Before this, I spent 8+
+          years in IT.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild size="lg">
             <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
-              Book a 30-min call
+              Book a call
             </a>
           </Button>
           <Button asChild size="lg" variant="outline">
@@ -34,6 +35,7 @@ const Hero = () => (
             </a>
           </Button>
         </div>
+        <p className="mt-4 text-sm text-muted-foreground">Available for remote AI automation and integration work.</p>
 
         <dl className="mt-12 grid max-w-xl grid-cols-2 gap-6 border-t pt-6">
           {stats.map((s) => (
