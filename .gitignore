@@ -23,5 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# Claude Code local config
-.claude/
+# Claude Code machine-local config
+.claude/launch.json
+.claude/settings.local.json
